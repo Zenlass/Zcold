@@ -135,7 +135,12 @@
     .pg-btn.active { background: linear-gradient(135deg, var(--purple), var(--pink)); border-color: var(--pink); }
     .guide { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin-bottom: 16px; }
     .guide ul { list-style: none; display: grid; gap: 9px; margin-top: 12px; }
-    .guide li { background: rgba(255,255,255,0.04); padding: 10px 14px; border-radius: 10px; border-left: 3px solid var(--pink); }
+    .guide li { background: rgba(255,255,255,0.04); padding: 11px 14px; border-radius: 10px; border-left: 3px solid var(--pink); line-height: 1.5; }
+    .warn-note {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      background: rgba(250, 204, 21, 0.08); border: 1px solid rgba(250, 204, 21, 0.35);
+      color: #fde68a; font-size: 0.88rem; line-height: 1.45;
+    }
     .modal-bg {
       position: fixed; inset: 0; background: rgba(0,0,0,0.86); z-index: 100;
       display: none; align-items: center; justify-content: center; padding: 16px;
@@ -234,26 +239,44 @@
   </section>
 
   <section id="p-pc" class="page">
-    <h1 style="margin-bottom: 18px;">PC <span class="grad">Optimization</span></h1>
+    <h1 style="margin-bottom: 6px;">PC <span class="grad">Optimization</span></h1>
+    <p style="color: var(--muted); margin-bottom: 20px;">Optimizări BIOS + Windows + CS2 orientate spre FPS mai mare, 1% lows mai stabile și input lag redus.</p>
+
     <div class="guide">
-      <span class="badge">WINDOWS</span>
-      <h3>Optimizare Windows 10 / 11</h3>
+      <span class="badge">BIOS • RAM & BUS</span>
+      <h3>Optimizări BIOS (impact mare pe CPU & 1% Low FPS)</h3>
       <ul>
-        <li><strong>Game Mode:</strong> Settings → Gaming → Game Mode → ON.</li>
-        <li><strong>Power Plan:</strong> Control Panel → Power Options → High Performance.</li>
-        <li><strong>Startup Apps:</strong> Task Manager → Startup → Disable la aplicațiile inutile.</li>
+        <li><strong>XMP / EXPO:</strong> Intră în BIOS și activează profilul XMP (Intel) sau EXPO (AMD) ca memoria RAM să ruleze la viteza nominală, nu la frecvența implicită mică.</li>
+        <li><strong>Above 4G Decoding & Resizable BAR:</strong> Activează-le dacă placa de bază și GPU-ul le suportă pentru acces mai bun la memoria video și frametimes mai curate.</li>
+        <li><strong>Profil CPU & Ventilatoare:</strong> Păstrează curbele de ventilatoare suficient de agresive ca procesorul să nu facă thermal throttling în meciurile lungi.</li>
+      </ul>
+      <div class="warn-note">
+        ⚠️ Schimbă o opțiune de BIOS pe rând și testează stabilitatea sistemului; valorile foarte agresive de overclock/timings pot cauza crash-uri sau ecran albastru.
+      </div>
+    </div>
+
+    <div class="guide">
+      <span class="badge">WINDOWS 10 / 11</span>
+      <h3>Optimizări Windows pentru Gaming</h3>
+      <ul>
+        <li><strong>Power Mode / Power Plan:</strong> Setează pe <strong>Best performance</strong> (sau <strong>High Performance</strong>) ca nucleele CPU să nu intre în economisire agresivă în timpul rundelor.</li>
+        <li><strong>Game Mode & Captures:</strong> Lasă <strong>Game Mode</strong> pornit și dezactivează înregistrarea pe fundal (<em>Background recording</em>) dacă nu îți trebuie.</li>
+        <li><strong>Core Isolation (VBS):</strong> Verifică în <code>msinfo32</code> dacă <em>Virtualization-based security</em> este activ; dezactivarea lui (unde se aplică) poate crește performanța CPU în jocuri.</li>
+        <li><strong>Startup Apps, Overlay-uri & Browser:</strong> Dezactivează la pornire aplicațiile inutile din Task Manager, oprește overlay-urile grele și închide tab-urile de browser cu accelerare hardware înainte de meci.</li>
       </ul>
     </div>
+
     <div class="guide">
-      <span class="badge">NVIDIA & CS2</span>
-      <h3>Setări Video & Launch Options</h3>
+      <span class="badge">CS2 IN-GAME & LAUNCH</span>
+      <h3>Setări CS2 pentru FPS & Vizibilitate</h3>
       <ul>
-        <li><strong>NVIDIA Control Panel:</strong> Power Management Mode → Prefer maximum performance.</li>
-        <li><strong>Low Latency Mode:</strong> On / Ultra + NVIDIA Reflex în CS2.</li>
+        <li><strong>Shader Detail & Particle Detail:</strong> Pune-le pe <strong>Low</strong> — reduc scăderile bruște de FPS lângă smoke-uri și molotov-uri.</li>
+        <li><strong>Dynamic Shadows & Boost Player Contrast:</strong> Păstrează <strong>Dynamic Shadows</strong> pe <strong>All</strong> și <strong>Boost Player Contrast</strong> activat pentru a vedea mai clar umbrele și modelele.</li>
+        <li><strong>NVIDIA Reflex / V-Sync:</strong> Ține <strong>V-Sync</strong> pe <strong>Disabled</strong> și testează <strong>Reflex</strong> (Enabled / Enabled + Boost) în funcție de GPU și cap-ul de FPS.</li>
       </ul>
       <div class="copy-box" style="margin-top: 12px;">
-        <code>-novid -high +fps_max 0</code>
-        <button class="copy-btn" onclick="cp(this, '-novid -high +fps_max 0')">Copy</button>
+        <code>-novid -nojoy -fullscreen</code>
+        <button class="copy-btn" onclick="cp(this, '-novid -nojoy -fullscreen')">Copy</button>
       </div>
     </div>
   </section>
@@ -272,7 +295,6 @@
   let page = 1;
 
   const DATA = [
-    // ==================== PAGE 1: TOP 10 PRO PLAYERS ====================
     { id:'kennys', cat:'pro', name:'kennyS', team:'CS:GO Legend', status:'Retired', photo:'kennys.jpg', dpi:400, sens:2.20, hz:2000, res:'1024x768', aspect:'4:3 Black Bars', ch:'CS-acWy2-5hUSy-RCSLF-DqjWD-U647M', vm:'viewmodel_fov 68; viewmodel_offset_x 2; viewmodel_offset_y 2; viewmodel_offset_z -2', gear:{ Mouse:'Razer DeathAdder V4 Pro', Keyboard:'Razer Huntsman V3 Pro', Monitor:'ZOWIE XL2566K', Headset:'Razer BlackShark V2 Pro', Mousepad:'SteelSeries QcK Heavy' }, pc:{ CPU:'Intel Core i9-13900K', GPU:'NVIDIA RTX 4090' } },
     { id:'im', cat:'pro', name:'iM', team:'Natus Vincere', status:'Active', photo:'im.jpg', dpi:400, sens:1.95, hz:2000, res:'1280x960', aspect:'4:3 Stretched', vm:'viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5', gear:{ Mouse:'Logitech G Pro X3 SUPERSTRIKE', Keyboard:'Logitech G Pro X TKL', Monitor:'ZOWIE XL2586X+', Headset:'Logitech G Pro X 2', Mousepad:'ZOWIE G-SR-SE' }, pc:{ CPU:'AMD Ryzen 7 9800X3D', GPU:'NVIDIA RTX 4090' } },
     { id:'s1mple', cat:'pro', name:'s1mple', team:'BC.Game', status:'Active', photo:'s1mple.jpg', dpi:400, sens:3.09, hz:1000, res:'1280x960', aspect:'4:3 Stretched', vm:'viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5', gear:{ Mouse:'Logitech G Pro X Superlight 2', Keyboard:'Logitech G Pro X TKL', Monitor:'ZOWIE XL2586X+ (600Hz)', Headset:'SteelSeries Arctis Nova Pro', Mousepad:'Hator' }, pc:{ CPU:'AMD Ryzen 7 7800X3D', GPU:'NVIDIA RTX 4090' } },
@@ -284,7 +306,6 @@
     { id:'xantares', cat:'pro', name:'XANTARES', team:'Aurora', status:'Active', photo:'xantares.jpg', dpi:400, sens:2.30, hz:1000, res:'1024x768', aspect:'4:3 Stretched', ch:'CSGO-xbpe2-E24RJ-YXNuO-pQvt8-ppNAK', vm:'viewmodel_fov 60; viewmodel_offset_x 1; viewmodel_offset_y 1; viewmodel_offset_z -1', gear:{ Mouse:'ZOWIE FK1-C', Keyboard:'Corsair K70 RGB TKL', Monitor:'ZOWIE XL2586X (540Hz)', Headset:'HyperX Cloud III Wireless', Mousepad:'Logitech G640' }, pc:{ CPU:'Intel Core i9-14900KS', GPU:'NVIDIA RTX 5090' } },
     { id:'w0nderful', cat:'pro', name:'w0nderful', team:'Natus Vincere', status:'Active', photo:'w0nderful.jpg', dpi:400, sens:3.09, hz:1000, res:'1280x960', aspect:'4:3 Stretched', vm:'viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5', gear:{ Mouse:'Logitech G Pro X Superlight 2', Keyboard:'Logitech G Pro X TKL', Monitor:'ZOWIE XL2586X+', Headset:'Logitech G Pro X 2', Mousepad:'ZOWIE G-SR-SE' }, pc:{ CPU:'AMD Ryzen 7 9800X3D', GPU:'NVIDIA RTX 4090' } },
 
-    // ==================== PAGE 2: TIER 1 & TIER 2 PROS ====================
     { id:'donk', cat:'pro', name:'donk', team:'Team Spirit', status:'Active', photo:'donk.jpg', dpi:800, sens:1.25, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'ZOWIE x donk Mouse', Keyboard:'Wooting 80HE+ (Donk)', Monitor:'ZOWIE XL2586X+ (600Hz)', Headset:'HyperX Cloud III', Mousepad:'SteelSeries QcK+' }, pc:{ CPU:'Intel Core i9-13900K', GPU:'NVIDIA RTX 4080 Super' } },
     { id:'ropz', cat:'pro', name:'ropz', team:'Team Vitality', status:'Active', photo:'ropz.jpg', dpi:400, sens:1.77, hz:1000, res:'1920x1080', aspect:'16:9 Native', gear:{ Mouse:'Razer DeathAdder V3 HyperSpeed', Keyboard:'ASUS ROG Falchion Ace 75 HE', Monitor:'ZOWIE XL2586X+', Headset:'SteelSeries Arctis Nova Pro', Mousepad:'VAXEE PA Black' }, pc:{ CPU:'AMD Ryzen 7 9800X3D', GPU:'NVIDIA RTX 4090' } },
     { id:'flamez', cat:'pro', name:'flameZ', team:'Team Vitality', status:'Active', photo:'flamez.jpg', dpi:400, sens:2.20, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'ZOWIE EC2-DW Black', Keyboard:'ASUS ROG Falchion Ace 75 HE', Monitor:'ZOWIE XL2586X+', Headset:'Logitech G Pro X', Mousepad:'ASUS ROG Hone Control' }, pc:{ CPU:'AMD Ryzen 7 9800X3D', GPU:'NVIDIA RTX 4090' } },
@@ -296,7 +317,6 @@
     { id:'tn1r', cat:'pro', name:'tN1R', team:'Team Spirit', status:'Active', photo:'tn1r.jpg', dpi:400, sens:2.10, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'Logitech G Pro X Superlight 2', Keyboard:'Wooting 60HE V2', Monitor:'ZOWIE XL2586X+', Headset:'HyperX Cloud III', Mousepad:'Artisan Ninja FX Zero' }, pc:{ CPU:'Intel Core i9-14900K', GPU:'NVIDIA RTX 4090' } },
     { id:'fessor', cat:'pro', name:'Fessor', team:'Tier 2 Pro', status:'Active', photo:'fessor.jpg', dpi:400, sens:1.60, hz:4000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'Lamzu Maya X Black', Keyboard:'Wooting 80HE Ghost', Monitor:'ZOWIE XL2566K (360Hz)', Headset:'HyperX Cloud II', Mousepad:'VAXEE PA FunSpark' }, pc:{ CPU:'AMD Ryzen 7 7800X3D', GPU:'NVIDIA RTX 3070' } },
 
-    // ==================== PAGE 3: CS:GO LEGENDS (PÂNĂ ÎN 2022) & VETERANS ====================
     { id:'dev1ce', cat:'pro', name:'dev1ce', team:'Astralis Legend', status:'Active', photo:'dev1ce.jpg', dpi:400, sens:1.88, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'Logitech G Pro X Superlight 2', Keyboard:'Logitech G Pro X TKL', Monitor:'ZOWIE XL2566K', Headset:'Logitech G Pro X 2', Mousepad:'Logitech G640' }, pc:{ CPU:'AMD Ryzen 7 7800X3D', GPU:'NVIDIA RTX 4090' } },
     { id:'fallen', cat:'pro', name:'FalleN', team:'FURIA / SK Legend', status:'Active', photo:'fallen.jpg', dpi:400, sens:2.20, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'ZOWIE EC1-CW', Keyboard:'Logitech G Pro X TKL', Monitor:'ZOWIE XL2586X+', Headset:'Logitech G Pro X 2', Mousepad:'Fallen Gear' }, pc:{ CPU:'Intel Core i9-14900K', GPU:'NVIDIA RTX 4090' } },
     { id:'coldzera', cat:'pro', name:'coldzera', team:'SK / Luminosity Legend', status:'Active', photo:'coldzera.jpg', dpi:800, sens:1.10, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'ZOWIE ZA12-C', Keyboard:'Razer Huntsman V3 Pro', Monitor:'ZOWIE XL2566K', Headset:'HyperX Cloud II', Mousepad:'ZOWIE G-SR' }, pc:{ CPU:'Intel Core i9-13900K', GPU:'NVIDIA RTX 4080' } },
@@ -308,7 +328,6 @@
     { id:'stewie2k', cat:'pro', name:'Stewie2K', team:'Cloud9 Major Winner', status:'Retired', photo:'stewie2k.jpg', dpi:450, sens:1.85, hz:1000, res:'1024x768', aspect:'4:3 Stretched', gear:{ Mouse:'Logitech G Pro X Superlight 2', Keyboard:'Wooting 60HE', Monitor:'ZOWIE XL2566K', Headset:'Logitech G Pro X 2', Mousepad:'SteelSeries QcK Heavy' }, pc:{ CPU:'AMD Ryzen 7 7800X3D', GPU:'NVIDIA RTX 4090' } },
     { id:'shroud', cat:'pro', name:'shroud', team:'Cloud9 Legend', status:'Retired', photo:'shroud.jpg', dpi:450, sens:2.40, hz:1000, res:'1920x1080', aspect:'16:9 Native', gear:{ Mouse:'Logitech G303 Shroud Edition', Keyboard:'Logitech G Pro X', Monitor:'ASUS ROG Swift 360Hz', Headset:'Logitech G Pro X 2', Mousepad:'Logitech G840 Shroud' }, pc:{ CPU:'Intel Core i9-14900K', GPU:'NVIDIA RTX 4090' } },
 
-    // ==================== COMMUNITY PLAYERS ====================
     {
       id:'zcold', cat:'community', name:'Zcold', team:'Founder • ZCOLD', status:'Active',
       photo:'zenlass.jpg',
