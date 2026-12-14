@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZCOLD — CS2 Settings & PC Optimization</title>
+  <title>ZCOLD — CS2 Settings, Gear & PC Optimization</title>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #080510;
       --card: #130c26;
+      --card2: #1a1133;
       --purple: #9d4edd;
       --pink: #ff2a85;
       --text: #f8f5ff;
@@ -22,8 +23,8 @@
       color: var(--text);
       min-height: 100vh;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(157, 78, 221, 0.25), transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(255, 42, 133, 0.2), transparent 45%);
+        radial-gradient(circle at 15% 15%, rgba(157, 78, 221, 0.24), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(255, 42, 133, 0.19), transparent 45%);
     }
     header {
       position: sticky; top: 0; z-index: 50;
@@ -32,7 +33,7 @@
       border-bottom: 1px solid var(--border);
     }
     .nav {
-      max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+      max-width: 1160px; margin: 0 auto; padding: 14px 20px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
     .logo {
@@ -49,27 +50,27 @@
     .tab-btn.active, .tab-btn:hover {
       color: #fff; background: rgba(255, 42, 133, 0.16); border-color: var(--pink);
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 34px 20px 70px; }
+    main { max-width: 1160px; margin: 0 auto; padding: 32px 20px 70px; }
     .page { display: none; }
     .page.active { display: block; }
     .hero {
-      text-align: center; padding: 56px 20px; border-radius: 24px;
+      text-align: center; padding: 54px 20px; border-radius: 24px;
       background: linear-gradient(145deg, #191032, #0e091d);
-      border: 1px solid var(--border); margin-bottom: 36px;
+      border: 1px solid var(--border); margin-bottom: 34px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.5);
     }
     .badge {
       display: inline-block; padding: 5px 14px; border-radius: 99px;
-      font-size: 0.78rem; font-weight: 700; color: #ff75b0;
+      font-size: 0.76rem; font-weight: 700; color: #ff75b0;
       background: rgba(255, 42, 133, 0.16); border: 1px solid rgba(255, 42, 133, 0.35);
       margin-bottom: 14px;
     }
-    .hero h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); font-weight: 900; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.7rem); font-weight: 900; margin-bottom: 12px; }
     .grad {
       background: linear-gradient(90deg, #c77dff, #ff2a85);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .hero p { color: var(--muted); max-width: 560px; margin: 0 auto 26px; font-size: 1.05rem; }
+    .hero p { color: var(--muted); max-width: 560px; margin: 0 auto 24px; font-size: 1.05rem; }
     .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
     .btn-main {
       background: linear-gradient(135deg, var(--purple), var(--pink));
@@ -88,54 +89,90 @@
     }
     .social-card:hover { border-color: var(--pink); }
     .social-card span { color: var(--muted); font-size: 0.9rem; display: block; }
-    .cat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 22px; }
+    .cat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
     .cat-btn {
       background: var(--card); border: 2px solid var(--border); border-radius: 16px;
-      padding: 20px; text-align: left; color: #fff; font-family: inherit; cursor: pointer;
+      padding: 18px; text-align: left; color: #fff; font-family: inherit; cursor: pointer;
     }
     .cat-btn.active { border-color: var(--pink); background: rgba(255, 42, 133, 0.14); }
-    .cat-btn p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
-    .players { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+    .cat-btn p { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .search {
+      width: 100%; padding: 13px 16px; border-radius: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      color: #fff; font-family: inherit; font-size: 0.98rem; margin-bottom: 20px;
+    }
+    .players { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
     .p-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      overflow: hidden; cursor: pointer;
+      overflow: hidden; cursor: pointer; transition: 0.2s; position: relative;
     }
-    .p-card:hover { border-color: var(--pink); }
+    .p-card:hover { border-color: var(--pink); transform: translateY(-3px); }
     .p-top {
-      height: 150px; display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, #27134d, #4f1343);
-      font-size: 2.8rem; font-weight: 900; color: #ff75b0;
+      height: 165px; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #27134d, #4f1343); position: relative; overflow: hidden;
     }
-    .p-body { padding: 16px; }
-    .p-team { font-size: 0.75rem; font-weight: 700; color: #ff75b0; text-transform: uppercase; }
-    .p-name { font-size: 1.3rem; font-weight: 800; margin: 3px 0 10px; }
-    .pills { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); }
-    .pill { background: rgba(255,255,255,0.07); padding: 4px 9px; border-radius: 7px; }
+    .p-top img { width: 100%; height: 100%; object-fit: cover; }
+    .p-init { font-size: 2.6rem; font-weight: 900; color: #ff75b0; }
+    .status-pill {
+      position: absolute; top: 10px; right: 10px; padding: 3px 9px; border-radius: 99px;
+      font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+      background: rgba(8,5,16,0.85); border: 1px solid var(--border);
+    }
+    .st-active { color: #4ade80; border-color: rgba(74, 222, 128, 0.45); }
+    .st-benched { color: #facc15; border-color: rgba(250, 204, 21, 0.45); }
+    .st-retired { color: #f87171; border-color: rgba(248, 113, 113, 0.45); }
+    .p-body { padding: 15px; }
+    .p-team { font-size: 0.74rem; font-weight: 700; color: #ff75b0; text-transform: uppercase; }
+    .p-name { font-size: 1.25rem; font-weight: 800; margin: 2px 0 9px; }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); }
+    .pill { background: rgba(255,255,255,0.07); padding: 4px 8px; border-radius: 7px; }
+    .pagination {
+      display: flex; justify-content: center; gap: 8px; margin-top: 28px; flex-wrap: wrap;
+    }
+    .pg-btn {
+      background: var(--card); border: 1px solid var(--border); color: #fff;
+      min-width: 40px; height: 40px; border-radius: 10px; font-weight: 700; cursor: pointer;
+    }
+    .pg-btn.active { background: linear-gradient(135deg, var(--purple), var(--pink)); border-color: var(--pink); }
     .guide { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin-bottom: 16px; }
     .guide ul { list-style: none; display: grid; gap: 9px; margin-top: 12px; }
     .guide li { background: rgba(255,255,255,0.04); padding: 10px 14px; border-radius: 10px; border-left: 3px solid var(--pink); }
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.86); z-index: 100;
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      background: #130c28; border: 1px solid var(--pink); border-radius: 20px;
-      max-width: 640px; width: 100%; padding: 24px; position: relative;
+      background: #130c28; border: 1px solid var(--pink); border-radius: 22px;
+      max-width: 760px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; position: relative;
     }
     .close-btn {
       position: absolute; top: 14px; right: 14px; background: rgba(255,255,255,0.1);
-      border: none; color: #fff; width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+      border: none; color: #fff; width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
     }
-    .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 16px 0; }
-    .spec { background: rgba(255,255,255,0.05); padding: 11px; border-radius: 10px; }
-    .spec span { font-size: 0.72rem; color: var(--muted); display: block; }
+    .m-head { display: flex; gap: 16px; align-items: center; margin-bottom: 18px; flex-wrap: wrap; }
+    .m-avatar {
+      width: 84px; height: 84px; border-radius: 18px; overflow: hidden; border: 2px solid var(--pink);
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #27134d, #4f1343); font-size: 2rem; font-weight: 900; color: #ff75b0;
+    }
+    .m-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .steam-link {
+      display: inline-block; margin-top: 6px; padding: 5px 12px; border-radius: 8px;
+      background: rgba(157,78,221,0.22); border: 1px solid var(--purple);
+      color: #e0aaff; text-decoration: none; font-size: 0.82rem; font-weight: 700;
+    }
+    .sec-h { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; color: #ff75b0; margin: 18px 0 8px; font-weight: 800; }
+    .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 9px; }
+    .spec { background: rgba(255,255,255,0.04); border: 1px solid var(--border); padding: 10px; border-radius: 10px; }
+    .spec span { font-size: 0.7rem; color: var(--muted); display: block; text-transform: uppercase; }
+    .spec strong { font-size: 0.96rem; }
     .copy-box {
       background: #090512; border: 1px solid var(--border); border-radius: 10px;
       padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 6px;
     }
-    .copy-box code { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #e0aaff; word-break: break-all; }
-    .copy-btn { background: var(--pink); color: #fff; border: none; padding: 6px 12px; border-radius: 7px; font-weight: 700; cursor: pointer; }
+    .copy-box code { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #e0aaff; word-break: break-all; }
+    .copy-btn { background: var(--pink); color: #fff; border: none; padding: 6px 12px; border-radius: 7px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     @media (max-width: 600px) { .cat-row { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -154,11 +191,11 @@
 <main>
   <section id="p-home" class="page active">
     <div class="hero">
-      <div class="badge">GAMING HUB • CS2 • PC TWEAKS</div>
+      <div class="badge">GAMING HUB • CS2 • GEAR • PC TWEAKS</div>
       <h1>WELCOME TO <span class="grad">ZCOLD</span></h1>
-      <p>Setări CS2 pentru Pro Players și comunitate, plus optimizări reale pentru FPS maxim în Windows.</p>
+      <p>Setări CS2 complete, periferice și PC specs pentru Pro Players și comunitatea ZCOLD, plus optimizări Windows & NVIDIA.</p>
       <div class="cta">
-        <button class="btn-main" onclick="go('cs2')">🎯 CS2 Settings</button>
+        <button class="btn-main" onclick="go('cs2')">🎯 CS2 Settings & Gear</button>
         <button class="btn-sec" onclick="go('pc')">⚡ PC Optimization</button>
       </div>
     </div>
@@ -178,21 +215,23 @@
   </section>
 
   <section id="p-cs2" class="page">
-    <h1 style="margin-bottom: 6px;">CS2 <span class="grad">Player Settings</span></h1>
-    <p style="color: var(--muted); margin-bottom: 20px;">Alege categoria și apasă pe un jucător pentru setările complete.</p>
+    <h1 style="margin-bottom: 6px;">CS2 <span class="grad">Players & Gear</span></h1>
+    <p style="color: var(--muted); margin-bottom: 18px;">Apasă pe orice jucător pentru setările CS2, Video, Viewmodel, Periferice și PC Specs.</p>
 
     <div class="cat-row">
       <button class="cat-btn active" id="c-pro" onclick="setCat('pro')">
         <h3>🏆 Pro Players</h3>
-        <p>s1mple, ZywOo, donk, NiKo</p>
+        <p>Tier 1 / Tier 2 & Legends (10 per pagină)</p>
       </button>
       <button class="cat-btn" id="c-community" onclick="setCat('community')">
         <h3>🎮 Community Players</h3>
-        <p>Zcold și prietenii mei</p>
+        <p>Zcold, Lixxan și prietenii noștri (10 per pagină)</p>
       </button>
     </div>
 
+    <input class="search" id="q" placeholder="Caută jucător sau echipă..." oninput="page=1;draw()" />
     <div id="list" class="players"></div>
+    <div id="pages" class="pagination"></div>
   </section>
 
   <section id="p-pc" class="page">
@@ -203,7 +242,7 @@
       <ul>
         <li><strong>Game Mode:</strong> Settings → Gaming → Game Mode → ON.</li>
         <li><strong>Power Plan:</strong> Control Panel → Power Options → High Performance.</li>
-        <li><strong>Startup Apps:</strong> Task Manager → Startup → Disable la programele inutile.</li>
+        <li><strong>Startup Apps:</strong> Task Manager → Startup → Disable la aplicațiile inutile.</li>
       </ul>
     </div>
     <div class="guide">
@@ -211,7 +250,7 @@
       <h3>Setări Video & Launch Options</h3>
       <ul>
         <li><strong>NVIDIA Control Panel:</strong> Power Management Mode → Prefer maximum performance.</li>
-        <li><strong>Low Latency Mode:</strong> On / Ultra + NVIDIA Reflex Enabled în CS2.</li>
+        <li><strong>Low Latency Mode:</strong> On / Ultra + NVIDIA Reflex în CS2.</li>
       </ul>
       <div class="copy-box" style="margin-top: 12px;">
         <code>-novid -high +fps_max 0</code>
@@ -229,70 +268,248 @@
 </div>
 
 <script>
+  const PER_PAGE = 10;
+  let cat = 'pro';
+  let page = 1;
+
   const DATA = [
-    { id:'s1mple', cat:'pro', name:'s1mple', team:'Pro Player', dpi:400, sens:3.09, res:'1280x960', aspect:'4:3 Stretched', ch:'CSGO-OC85x-25624-36682-62523-42525' },
-    { id:'zywoo', cat:'pro', name:'ZywOo', team:'Team Vitality', dpi:400, sens:2.00, res:'1280x960', aspect:'4:3 Stretched', ch:'CSGO-3wvGJ-zrMeX-ec24P-65345-64525' },
-    { id:'donk', cat:'pro', name:'donk', team:'Team Spirit', dpi:800, sens:1.25, res:'1280x960', aspect:'4:3 Stretched', ch:'CSGO-Ld59a-36252-46252-52525-52525' },
-    { id:'niko', cat:'pro', name:'NiKo', team:'Pro Player', dpi:800, sens:0.76, res:'1152x864', aspect:'4:3 Stretched', ch:'CSGO-U745a-25624-36682-62523-42525' },
-    { id:'zcold', cat:'community', name:'Zcold', team:'Founder • ZCOLD', dpi:800, sens:1.15, res:'1280x960', aspect:'4:3 Stretched', ch:'CSGO-7452a-85624-36682-62523-42525' },
-    { id:'prieten1', cat:'community', name:'Prieten #1', team:'ZCOLD Squad', dpi:400, sens:2.10, res:'1280x1024', aspect:'5:4 Stretched', ch:'CSGO-9942a-25624-36682-62523-42525' }
+    // ==================== TOP 10 PRO PLAYERS ====================
+    {
+      id:'kennys', cat:'pro', name:'kennyS', team:'Legend / Content Creator', status:'Retired', photo:'',
+      dpi:400, sens:2.20, hz:2000, res:'1024x768', aspect:'4:3 Black Bars',
+      ch:'CS-acWy2-5hUSy-RCSLF-DqjWD-U647M',
+      vm:'viewmodel_fov 68; viewmodel_offset_x 2; viewmodel_offset_y 2; viewmodel_offset_z -2',
+      video:{ BoostContrast:'Enabled', VSync:'Disabled', Reflex:'Disabled', MaxFPS:'0', MSAA:'8x MSAA', Shadows:'High', DynamicShadows:'All', TextureDetail:'High', Filtering:'Bilinear', Shader:'High', Particle:'High', AO:'High', HDR:'Quality', FSR:'Disabled' },
+      gear:{ Mouse:'Razer DeathAdder V4 Pro Black', Keyboard:'-', Monitor:'-', Headset:'-', Mousepad:'-' },
+      pc:{ CPU:'-', GPU:'-' }
+    },
+    {
+      id:'im', cat:'pro', name:'iM', team:'Natus Vincere', status:'Active', photo:'',
+      dpi:400, sens:1.95, hz:2000, res:'1280x960', aspect:'4:3 Stretched',
+      ch:'',
+      vm:'viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5',
+      gear:{ Mouse:'Logitech G Pro X3 SUPERSTRIKE Magenta', Keyboard:'Logitech G Pro X TKL', Monitor:'ZOWIE XL2586X+', Headset:'Logitech G Pro X 2', Mousepad:'-' },
+      pc:{ CPU:'-', GPU:'-' }
+    },
+    {
+      id:'s1mple', cat:'pro', name:'s1mple', team:'BC.Game', status:'Active', photo:'',
+      dpi:400, sens:3.09, hz:1000, res:'1280x960', aspect:'4:3 Stretched',
+      ch:'',
+      vm:'viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5',
+      video:{ VSync:'Disabled', Reflex:'Disabled', MaxFPS:'0', MSAA:'8x MSAA', Shadows:'High', HDR:'Quality', FSR:'Disabled' },
+      gear:{ Mouse:'Logitech G Pro X Superlight 2 Cyan', Keyboard:'Logitech G Pro X TKL Black', Monitor:'ZOWIE XL2586X+ (600Hz)', Headset:'SteelSeries Arctis Nova Pro Wireless', Mousepad:'-' },
+      pc:{ CPU:'AMD Ryzen 7 7800X3D', GPU:'NVIDIA GeForce RTX 4090' }
+    },
+    {
+      id:'zywoo', cat:'pro', name:'ZywOo', team:'Team Vitality', status:'Active', photo:'',
+      dpi:400, sens:2.00, hz:1000, res:'1280x960', aspect:'4:3 Stretched',
+      ch:'',
+      vm:'viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5',
+      video:{ BoostContrast:'Enabled', VSync:'Disabled', Reflex:'Enabled', MaxFPS:'400', MSAA:'4x MSAA', Shadows:'High', DynamicShadows:'All', TextureDetail:'High', Filtering:'Anisotropic 4x', Shader:'High', Particle:'High', AO:'Medium', HDR:'Quality', FSR:'Disabled' },
+      gear:{ Mouse:'Pulsar ZywOo The Chosen Mouse Gen.2', Keyboard:'ASUS ROG Falchion Ace HFX ZywOo', Monitor:'ZOWIE XL2586X+', Headset:'SteelSeries Arctis Nova Pro', Mousepad:'The Chosen Mousepad' },
+      pc:{ CPU:'AMD Ryzen 7 9800X3D', GPU:'NVIDIA GeForce RTX 5080' }
+    },
+    {
+      id:'molodoy', cat:'pro', name:'molodoy', team:'FURIA', status:'Active', photo:'',
+      dpi:800, sens:1.20, hz:1000, res:'1280x960', aspect:'4:3 Stretched',
+      ch:'CSGO-qLcFk-5FfzU-TtAxw-TLWDh-Rf9aC',
+      vm:'viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5',
+      gear:{ Mouse:'Logitech G PRO X2 SUPERSTRIKE', Keyboard:'Logitech G PRO X TKL RAPID White', Monitor:'ZOWIE XL2586X+', Headset:'Logitech G PRO X 2 LIGHTSPEED White', Mousepad:'SteelSeries QcK Heavy Large' },
+      pc:{ CPU:'Intel Core i9-13900KF', GPU:'NVIDIA GeForce RTX 4090' }
+    },
+    {
+      id:'b1t', cat:'pro', name:'b1t', team:'Natus Vincere', status:'Active', photo:'',
+      dpi:800, sens:0.825, hz:1000, res:'1280x960', aspect:'4:3 Stretched',
+      ch:'',
+      vm:'viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5',
+      video:{ BoostContrast:'Enabled', VSync:'Disabled', Reflex:'Disabled', MaxFPS:'400', MSAA:'8x MSAA', Shadows:'High', DynamicShadows:'All', TextureDetail:'Low', Filtering:'Bilinear', Shader:'Low', Particle:'Low', AO:'High', HDR:'Performance', FSR:'Disabled' },
+      gear:{ Mouse:'Logitech G Pro X Superlight 2', Keyboard:'Logitech G Pro X TKL', Monitor:'ZOWIE XL2586X+', Headset:'Logitech G Pro X 2', Mousepad:'ZOWIE G-SR' },
+      pc:{ CPU:'-', GPU:'-' }
+    },
+    {
+      id:'m0nesy', cat:'pro', name:'m0NESY', team:'Falcons Esports', status:'Active', photo:'',
+      dpi:400, sens:2.30, hz:1000, res:'1280x960', aspect:'4:3 Stretched',
+      ch:'',
+      vm:'viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5',
+      gear:{ Mouse:'Logitech G Pro X Superlight 2', Keyboard:'Logitech G Pro X TKL', Monitor:'ZOWIE XL2586X+', Headset:'Logitech G Pro X 2', Mousepad:'SteelSeries QcK Heavy' },
+      pc:{ CPU:'-', GPU:'-' }
+    },
+    {
+      id:'niko', cat:'pro', name:'NiKo', team:'Falcons Esports', status:'Active', photo:'',
+      dpi:800, sens:0.80, hz:1000, res:'1280x960', aspect:'4:3 Stretched',
+      ch:'',
+      vm:'viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5',
+      video:{ VSync:'Disabled', MaxFPS:'400', MSAA:'8x MSAA', Shadows:'High', Filtering:'Trilinear', HDR:'Quality', FSR:'Disabled' },
+      gear:{ Mouse:'Razer Viper V4 Pro Green', Keyboard:'Razer Huntsman V3 Pro TKL 8KHz NiKo', Monitor:'ZOWIE XL2586X+ (600Hz)', Headset:'Razer BlackShark V3 Pro NiKo', Mousepad:'-' },
+      pc:{ CPU:'AMD Ryzen 9 9950X3D', GPU:'NVIDIA GeForce RTX 5090' }
+    },
+    {
+      id:'xantares', cat:'pro', name:'XANTARES', team:'Aurora', status:'Active', photo:'',
+      dpi:400, sens:2.30, hz:1000, res:'1024x768', aspect:'4:3 Stretched',
+      ch:'CSGO-xbpe2-E24RJ-YXNuO-pQvt8-ppNAK',
+      vm:'viewmodel_fov 60; viewmodel_offset_x 1; viewmodel_offset_y 1; viewmodel_offset_z -1',
+      video:{ BoostContrast:'Enabled', MaxFPS:'600', MSAA:'4x MSAA', Shadows:'Low', Particle:'Low', AO:'Disabled', HDR:'Quality', FSR:'Disabled' },
+      gear:{ Mouse:'ZOWIE FK1-C', Keyboard:'Corsair K70 RGB TKL', Monitor:'ZOWIE XL2586X (540Hz)', Headset:'HyperX Cloud III Wireless', Mousepad:'Logitech G640 Original' },
+      pc:{ CPU:'Intel Core i9-14900KS', GPU:'NVIDIA GeForce RTX 5090' }
+    },
+    {
+      id:'w0nderful', cat:'pro', name:'w0nderful', team:'Natus Vincere', status:'Active', photo:'',
+      dpi:400, sens:3.09, hz:1000, res:'1280x960', aspect:'4:3 Stretched',
+      ch:'',
+      vm:'viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5',
+      gear:{ Mouse:'Logitech G Pro X Superlight 2', Keyboard:'Logitech G Pro X TKL', Monitor:'ZOWIE XL2586X+', Headset:'Logitech G Pro X 2', Mousepad:'-' },
+      pc:{ CPU:'-', GPU:'-' }
+    },
+    // ==================== PAGE 2 PRO PLAYERS ====================
+    {
+      id:'donk', cat:'pro', name:'donk', team:'Team Spirit', status:'Active', photo:'',
+      dpi:800, sens:1.25, hz:1000, res:'1280x960', aspect:'4:3 Stretched',
+      ch:'',
+      vm:'viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5',
+      video:{ BoostContrast:'On', VSync:'Disabled', Reflex:'Off', MaxFPS:'600', MSAA:'8x MSAA', Shadows:'High', Filtering:'Bilinear', HDR:'Quality', FSR:'Disabled' },
+      gear:{ Mouse:'ZOWIE x donk Mouse', Keyboard:'Wooting 80HE+ (Donk Customized)', Monitor:'ZOWIE XL2586X+ (600Hz)', Headset:'HyperX Cloud III Black', Mousepad:'SteelSeries QcK+' },
+      pc:{ CPU:'Intel Core i9-13900K', GPU:'NVIDIA GeForce RTX 4080 Super' }
+    },
+    {
+      id:'ropz', cat:'pro', name:'ropz', team:'Team Vitality', status:'Active', photo:'',
+      dpi:400, sens:1.77, hz:1000, res:'1920x1080', aspect:'16:9 Native',
+      ch:'',
+      vm:'viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5',
+      gear:{ Mouse:'ZOWIE EC2-CW', Keyboard:'Wooting 60HE+', Monitor:'ZOWIE XL2586X+', Headset:'SteelSeries Arctis Nova Pro', Mousepad:'ZOWIE G-SR-SE' },
+      pc:{ CPU:'-', GPU:'-' }
+    },
+
+    // ==================== COMMUNITY PLAYERS ====================
+    {
+      id:'zcold', cat:'community', name:'Zcold', team:'Founder • ZCOLD', status:'Active',
+      photo:'zenlass.jpg',
+      steam:'https://steamcommunity.com/id/Zenlass/',
+      dpi:800, sens:1.65, hz:144, res:'1280x960', aspect:'4:3 (144Hz)',
+      ch:'CSh6cDwObZ4jahyG8EJtLvFxpLssOsqXkt4KnrpqoGCySZ',
+      hud:'safezonex 0.88; safezoney 0.8',
+      vm:'viewmodel_fov 68; viewmodel_offset_x 0; viewmodel_offset_y 2; viewmodel_offset_z -2; viewmodel_presetpos 2',
+      video:{
+        BoostPlayerContrast:'DISABLED', VSync:'DISABLED', NVIDIAReflex:'DISABLED',
+        MaxFPSInGame:'0 (v2: 400)', MaxFPSInMenus:'0 (v2: 200)',
+        MSAA:'4X MSAA (v2: 8X MSAA)', GlobalShadowQuality:'LOW', DynamicShadows:'ALL',
+        ModelTextureDetail:'LOW', TextureFiltering:'ANISOTROPIC 2X (v2: BILINEAR)',
+        ShaderDetail:'LOW', ParticleDetail:'LOW', AmbientOcclusion:'DISABLED',
+        ParallaxOcclusion:'DISABLED', HDR:'PERFORMANCE', FidelityFX:'DISABLED (HIGHEST QUALITY)'
+      }
+    },
+    {
+      id:'lixxan', cat:'community', name:'Lixxan', team:'ZCOLD Squad', status:'Active',
+      photo:'lixxan.jpg',
+      steam:'https://steamcommunity.com/profiles/76561199760057791/',
+      dpi:1000, sens:0.80, hz:180, res:'1280x1024', aspect:'4:3 (180Hz)',
+      ch:'CS49HEOH3iU9amm8U8XxHPTS5fqnkrd394SMUUwzQoJOAe',
+      hud:'Normal',
+      vm:'viewmodel_fov 68; viewmodel_offset_x 0; viewmodel_offset_y 2; viewmodel_offset_z -2; viewmodel_presetpos 2'
+    }
   ];
 
-  let cat = 'pro';
   function go(id) {
     document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
     document.getElementById('p-' + id).classList.add('active');
     document.getElementById('b-' + id).classList.add('active');
   }
+
   function setCat(c) {
-    cat = c;
+    cat = c; page = 1;
     document.getElementById('c-pro').classList.toggle('active', c === 'pro');
     document.getElementById('c-community').classList.toggle('active', c === 'community');
     draw();
   }
+
+  function avatar(p) {
+    const fallback = `<div class="p-init">${p.name.slice(0,2).toUpperCase()}</div>`;
+    if (!p.photo) return fallback;
+    return `<img src="${p.photo}" alt="${p.name}" onerror="this.outerHTML='<div class=\\'p-init\\'>${p.name.slice(0,2).toUpperCase()}</div>'" />`;
+  }
+
+  function statusClass(s) {
+    if (s === 'Retired') return 'st-retired';
+    if (s === 'Benched') return 'st-benched';
+    return 'st-active';
+  }
+
   function draw() {
-    const items = DATA.filter(x => x.cat === cat);
-    document.getElementById('list').innerHTML = items.map(p => `
+    const query = (document.getElementById('q').value || '').toLowerCase();
+    const filtered = DATA.filter(x => x.cat === cat && (x.name.toLowerCase().includes(query) || x.team.toLowerCase().includes(query)));
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+    if (page > totalPages) page = totalPages;
+
+    const slice = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+    document.getElementById('list').innerHTML = slice.map(p => `
       <div class="p-card" onclick="openP('${p.id}')">
-        <div class="p-top">${p.name.slice(0,2).toUpperCase()}</div>
+        <div class="p-top">
+          ${avatar(p)}
+          <span class="status-pill ${statusClass(p.status)}">${p.status}</span>
+        </div>
         <div class="p-body">
           <div class="p-team">${p.team}</div>
           <div class="p-name">${p.name}</div>
           <div class="pills">
             <span class="pill">DPI: ${p.dpi}</span>
             <span class="pill">Sens: ${p.sens}</span>
-            <span class="pill">eDPI: ${Math.round(p.dpi*p.sens)}</span>
+            <span class="pill">eDPI: ${Math.round(p.dpi * p.sens)}</span>
           </div>
         </div>
       </div>
     `).join('');
+
+    let pgHTML = '';
+    for (let i = 1; i <= totalPages; i++) {
+      pgHTML += `<button class="pg-btn ${i === page ? 'active' : ''}" onclick="page=${i};draw();window.scrollTo({top:200,behavior:'smooth'})">${i}</button>`;
+    }
+    document.getElementById('pages').innerHTML = pgHTML;
   }
+
+  function renderKV(obj) {
+    if (!obj) return '';
+    return `<div class="specs">` + Object.entries(obj).map(([k, v]) => `<div class="spec"><span>${k}</span><strong>${v}</strong></div>`).join('') + `</div>`;
+  }
+
   function openP(id) {
     const p = DATA.find(x => x.id === id);
+    if (!p) return;
     document.getElementById('m-body').innerHTML = `
-      <div class="p-team">${p.team}</div>
-      <h2>${p.name}</h2>
+      <div class="m-head">
+        <div class="m-avatar">${avatar(p)}</div>
+        <div>
+          <div class="p-team">${p.team} • <span style="color:#fff">${p.status}</span></div>
+          <h2 style="font-size:1.9rem;">${p.name}</h2>
+          ${p.steam ? `<a class="steam-link" href="${p.steam}" target="_blank">🎮 Steam Profile ↗</a>` : ''}
+        </div>
+      </div>
+
+      <div class="sec-h">Mouse & Resolution</div>
       <div class="specs">
         <div class="spec"><span>DPI</span><strong>${p.dpi}</strong></div>
         <div class="spec"><span>Sensitivity</span><strong>${p.sens}</strong></div>
-        <div class="spec"><span>eDPI</span><strong>${Math.round(p.dpi*p.sens)}</strong></div>
+        <div class="spec"><span>eDPI</span><strong>${Math.round(p.dpi * p.sens)}</strong></div>
+        <div class="spec"><span>Hz</span><strong>${p.hz} Hz</strong></div>
         <div class="spec"><span>Resolution</span><strong>${p.res}</strong></div>
         <div class="spec"><span>Aspect</span><strong>${p.aspect}</strong></div>
+        ${p.hud ? `<div class="spec"><span>HUD Scale</span><strong>${p.hud}</strong></div>` : ''}
       </div>
-      <span style="font-size:0.78rem; color:var(--muted);">CROSSHAIR</span>
-      <div class="copy-box">
-        <code>${p.ch}</code>
-        <button class="copy-btn" onclick="cp(this, '${p.ch}')">Copy</button>
-      </div>
+
+      ${p.ch ? `<div class="sec-h">Crosshair Code</div><div class="copy-box"><code>${p.ch}</code><button class="copy-btn" onclick="cp(this, '${p.ch}')">Copy</button></div>` : ''}
+      ${p.vm ? `<div class="sec-h">Viewmodel</div><div class="copy-box"><code>${p.vm}</code><button class="copy-btn" onclick="cp(this, '${p.vm}')">Copy</button></div>` : ''}
+      ${p.video ? `<div class="sec-h">Advanced Video Settings</div>${renderKV(p.video)}` : ''}
+      ${p.gear ? `<div class="sec-h">Gear & Peripherals</div>${renderKV(p.gear)}` : ''}
+      ${p.pc ? `<div class="sec-h">PC Specs</div>${renderKV(p.pc)}` : ''}
     `;
     document.getElementById('modal').classList.add('open');
   }
+
   function cp(btn, txt) {
     navigator.clipboard.writeText(txt);
     btn.textContent = 'Copied!';
     setTimeout(() => btn.textContent = 'Copy', 1500);
   }
+
   draw();
 </script>
 </body>
