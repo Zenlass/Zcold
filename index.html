@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#21152f">
+  <meta name="description" content="Zcold, CS2 settings, PC optimization and gaming guides.">
+  <title>Zcold | Gaming Hub</title>
+  <style>
+    :root{--bg:#160f20;--panel:#241631;--panel2:#321d45;--purple:#a84bd1;--pink:#e45cbd;--text:#f8f2fc;--muted:#c6b5d1;--line:#523665}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#48235d 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:#180f22dd;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
+    .nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:25px;font-weight:900;letter-spacing:2px}.logo span{color:var(--pink)}
+    nav{display:flex;gap:25px;color:var(--muted);font-size:14px}nav a:hover,.social a:hover{color:#fff}
+    .menu{display:none;background:var(--panel2);border:1px solid var(--line);color:white;border-radius:10px;padding:9px 12px}
+    .hero{padding:90px 0 64px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:35px;min-height:510px}
+    .tag{display:inline-flex;padding:8px 12px;border:1px solid #b85cdb66;border-radius:99px;color:#edc8ff;background:#a84bd11c;font-size:12px;letter-spacing:1.4px;font-weight:700}
+    h1{font-size:clamp(48px,8vw,82px);line-height:.98;margin:22px 0 18px;letter-spacing:-3px}h1 em{font-style:normal;background:linear-gradient(90deg,#d78bff,#f27bc9);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{max-width:570px;color:var(--muted);font-size:17px;line-height:1.7}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:12px;font-weight:750;font-size:14px;border:1px solid var(--line);transition:.2s}
+    .primary{background:linear-gradient(110deg,var(--purple),var(--pink));border:0;box-shadow:0 10px 35px #b34bd333}.secondary{background:#ffffff08}.btn:hover{transform:translateY(-2px)}
+    .hero-card{background:linear-gradient(145deg,#47275c,#241630 65%);border:1px solid #ffffff20;border-radius:24px;padding:25px;box-shadow:0 25px 80px #0005;transform:rotate(2deg)}
+    .card-top{display:flex;justify-content:space-between;color:#e8c9f8;font-size:12px;letter-spacing:1px}.orb{height:190px;margin:20px 0;border-radius:18px;background:radial-gradient(circle at 50% 45%,#e37bd9 0,#a34bc7 18%,#462457 48%,#261633 75%);display:grid;place-items:center;font-size:72px;font-weight:950;text-shadow:0 8px 35px #180d20}
+    .statline{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;border-top:1px solid #ffffff1a;padding-top:15px}
+    section{padding:66px 0}.section-head{margin-bottom:26px}.eyebrow{color:#df8fe9;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    h2{font-size:clamp(29px,4vw,42px);margin:10px 0}.sub{color:var(--muted);line-height:1.65;max-width:650px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile{background:linear-gradient(145deg,#2c1a3b,#21152e);border:1px solid #ffffff15;border-radius:18px;padding:23px;min-height:190px;transition:.2s}
+    .tile:hover{transform:translateY(-4px);border-color:#b65ed0}.ico{width:43px;height:43px;border-radius:13px;background:#a84bd12b;display:grid;place-items:center;font-size:21px;margin-bottom:18px}
+    .tile h3{margin:0 0 9px;font-size:18px}.tile p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+    .wide{display:grid;grid-template-columns:1fr 1fr;gap:18px}.feature{background:var(--panel);border:1px solid #ffffff16;border-radius:20px;padding:25px}.feature h3{margin-top:0}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.chip{font-size:12px;color:#e7c7f5;background:#a84bd122;border:1px solid #a84bd144;border-radius:99px;padding:7px 10px}
+    .social{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.social a{background:#2b1a39;border:1px solid #ffffff18;border-radius:16px;padding:19px;display:flex;align-items:center;justify-content:space-between;font-weight:700}
+    .social small{display:block;color:var(--muted);font-weight:400;margin-top:5px}
+    footer{border-top:1px solid #ffffff15;padding:28px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .notice{color:#d5c3df;font-size:12px;margin-top:18px}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:65px}.hero-card{transform:none}.grid{grid-template-columns:1fr 1fr}.wide{grid-template-columns:1fr}.social{grid-template-columns:1fr}nav{display:none;position:absolute;top:74px;left:0;right:0;padding:20px;background:#1c1128;flex-direction:column}.nav.open nav{display:flex}.menu{display:block}}
+    @media(max-width:480px){.grid{grid-template-columns:1fr}h1{letter-spacing:-2px}.hero{min-height:0}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav" id="nav">
+  <a class="logo" href="#home">Z<span>COLD</span></a>
+  <nav>
+    <a href="#home">Home</a><a href="#cs2">CS2 Settings</a><a href="#pc">PC Optimization</a><a href="#guides">Guides</a><a href="#social">Social</a>
+  </nav>
+  <button class="menu" aria-label="Deschide meniul" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+</div></header>
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <span class="tag">PERSONAL GAMING HUB</span>
+      <h1>PLAY SMART.<br><em>PERFORM BETTER.</em></h1>
+      <p class="lead">Bine ai venit pe Zcold. Aici găsești setări pentru CS2, ghiduri pentru PC și optimizări explicate simplu. Mai multe materiale vor apărea în timp.</p>
+      <div class="actions"><a class="btn primary" href="#cs2">Explorează site-ul ↗</a><a class="btn secondary" href="#social">Găsește-mă online</a></div>
+    </div>
+    <div class="hero-card">
+      <div class="card-top"><span>ZCOLD / HUB</span><span>EST. 2026</span></div>
+      <div class="orb">Z</div>
+      <div class="statline"><span>CS2 • PC • GAMING</span><strong>01 / 04</strong></div>
+    </div>
+  </div>
+
+  <section id="cs2"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">01 / Counter-Strike 2</div><h2>CS2 Settings</h2><p class="sub">Setări și resurse care te ajută să-ți configurezi jocul după stilul tău.</p></div>
+    <div class="grid">
+      <article class="tile"><div class="ico">🎯</div><h3>Crosshair</h3><p>Coduri de crosshair și explicații pentru personalizarea țintei.</p></article>
+      <article class="tile"><div class="ico">🖱️</div><h3>Mouse & Sensitivity</h3><p>DPI, sensitivity și eDPI, cu exemple și calculatoare.</p></article>
+      <article class="tile"><div class="ico">🖥️</div><h3>Video Settings</h3><p>Rezoluții, aspect ratio și setări video.</p></article>
+      <article class="tile"><div class="ico">⌨️</div><h3>Viewmodel & Binds</h3><p>Comenzi utile, bind-uri și configurări personale.</p></article>
+      <article class="tile"><div class="ico">⚙️</div><h3>Config & Launch Options</h3><p>Organizarea configurărilor și opțiuni de pornire explicate.</p></article>
+      <article class="tile"><div class="ico">🏆</div><h3>Pro Settings</h3><p>Setări ale jucătorilor profesioniști, cu surse și date actualizate.</p></article>
+    </div>
+  </div></section>
+
+  <section id="pc"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">02 / Computer</div><h2>PC Optimization</h2><p class="sub">Ghiduri practice pentru Windows, drivere și întreținerea calculatorului.</p></div>
+    <div class="wide">
+      <div class="feature"><div class="ico">🚀</div><h3>Windows & Performance</h3><p class="sub">Setări Windows, aplicații la pornire, moduri de alimentare și pași pentru un sistem ordonat.</p><div class="chips"><span class="chip">Windows</span><span class="chip">Startup</span><span class="chip">Performance</span></div></div>
+      <div class="feature"><div class="ico">🧰</div><h3>Drivers & Maintenance</h3><p class="sub">Drivere, actualizări, temperaturi și verificări de bază pentru componentele PC-ului.</p><div class="chips"><span class="chip">GPU</span><span class="chip">CPU</span><span class="chip">Maintenance</span></div></div>
+    </div>
+    <p class="notice">Notă: fiecare optimizare va include pașii, efectele posibile și recomandări de siguranță. Evită modificările de registry sau serviciile Windows fără să înțelegi impactul.</p>
+  </div></section>
+
+  <section id="guides"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">03 / Learn</div><h2>Guides & More</h2><p class="sub">Un loc pentru tutoriale, resurse și proiecte noi. Secțiunea poate crește odată cu ideile tale.</p></div>
+    <div class="grid">
+      <article class="tile"><div class="ico">📚</div><h3>Tutoriale</h3><p>Explicații pas cu pas pentru jocuri și PC.</p></article>
+      <article class="tile"><div class="ico">🧩</div><h3>Tools</h3><p>Calculatoare și mici instrumente utile, adăugate pe parcurs.</p></article>
+      <article class="tile"><div class="ico">✨</div><h3>Coming Soon</h3><p>Idei noi și funcții pe care le vom adăuga în timp.</p></article>
+    </div>
+  </div></section>
+
+  <section id="social"><div class="wrap">
+    <div class="section-head"><div class="eyebrow">04 / Connect</div><h2>Find me online</h2><p class="sub">Urmărește-mă sau intră pe serverul meu. Înlocuiește linkurile demonstrative cu linkurile tale reale.</p></div>
+    <div class="social">
+      <a href="#" onclick="return false"><span>Instagram<small>@username</small></span><b>↗</b></a>
+      <a href="#" onclick="return false"><span>TikTok<small>@username</small></span><b>↗</b></a>
+      <a href="#" onclick="return false"><span>Discord<small>Join the server</small></span><b>↗</b></a>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap foot"><span><strong>ZCOLD</strong> · Personal Gaming Hub</span><span>© 2026 Zcold. All rights reserved.</span></div></footer>
+</body></html>
