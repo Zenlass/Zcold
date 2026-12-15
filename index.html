@@ -382,22 +382,26 @@
   function go(id) {
     document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
-    document.getElementById('p-' + id).classList.add('active');
+    const target = document.getElementById('p-' + id);
+    if (target) target.classList.add('active');
     const btn = document.getElementById('b-' + id);
     if (btn) btn.classList.add('active');
   }
 
   function setCat(c) {
-    cat = c; page = 1;
+    cat = c;
+    page = 1;
     document.getElementById('c-pro').classList.toggle('active', c === 'pro');
     document.getElementById('c-community').classList.toggle('active', c === 'community');
     draw();
   }
 
   function avatar(p) {
-    const init = `<div class="p-init">${(p.name || 'PL').slice(0,2).toUpperCase()}</div>`;
+    const safeName = String(p.name || 'PL').replace(/"/g, '&quot;');
+    const initials = String(p.name || 'PL').slice(0, 2).toUpperCase();
+    const init = `<div class="p-init">${initials}</div>`;
     if (!p.photo_url) return init;
-    return `<img src="${p.photo_url}" alt="${p.name}" onerror="this.outerHTML='<div class=\\'p-init\\'>${(p.name||'PL').slice(0,2).toUpperCase()}</div>'" />`;
+    return `<img src="${p.photo_url}" alt="${safeName}" onerror="this.outerHTML='<div class=\\'p-init\\'>${initials}</div>'" />`;
   }
 
   function statusClass(s) {
@@ -408,7 +412,7 @@
 
   function inferScaling(p) {
     if (p.scaling_mode) return p.scaling_mode;
-    const asp = (p.aspect || '').toLowerCase();
+    const asp = String(p.aspect || '').toLowerCase();
     if (asp.includes('stretched')) return 'Stretched';
     if (asp.includes('black')) return 'Black Bars';
     if (asp.includes('native') || asp.includes('16:9')) return 'Native';
@@ -418,7 +422,7 @@
   function inferAspectRatio(p) {
     const vs = p.video_settings || {};
     if (vs['Aspect Ratio']) return vs['Aspect Ratio'];
-    const asp = (p.aspect || '');
+    const asp = String(p.aspect || '');
     if (asp.includes('4:3')) return '4:3';
     if (asp.includes('16:9')) return '16:9';
     if (asp.includes('16:10')) return '16:10';
@@ -494,18 +498,18 @@
 
   function renderPlayerLinks(p) {
     const links = [];
-    if (p.steam_url) links.push(`<a class="steam-link" href="${p.steam_url}" target="_blank" rel="noopener">🎮 Steam ↗</a>`);
-    if (p.twitch_url) links.push(`<a class="steam-link sl-twitch" href="${p.twitch_url}" target="_blank" rel="noopener">🟣 Twitch ↗</a>`);
-    if (p.kick_url) links.push(`<a class="steam-link sl-kick" href="${p.kick_url}" target="_blank" rel="noopener">🟢 Kick ↗</a>`);
-    if (p.youtube_url) links.push(`<a class="steam-link sl-yt" href="${p.youtube_url}" target="_blank" rel="noopener">▶️ YouTube ↗</a>`);
-    if (p.faceit_url) links.push(`<a class="steam-link sl-faceit" href="${p.faceit_url}" target="_blank" rel="noopener">🟠 FACEIT ↗</a>`);
-    if (p.twitter_url) links.push(`<a class="steam-link sl-x" href="${p.twitter_url}" target="_blank" rel="noopener">𝕏 X / Twitter ↗</a>`);
-    if (p.instagram_url) links.push(`<a class="steam-link sl-ig" href="${p.instagram_url}" target="_blank" rel="noopener">📸 Instagram ↗</a>`);
+    if (p.steam_url) links.push(`<a class="steam-link" href="${p.steam_url}" target="_blank" rel="noopener">Steam ↗</a>`);
+    if (p.twitch_url) links.push(`<a class="steam-link sl-twitch" href="${p.twitch_url}" target="_blank" rel="noopener">Twitch ↗</a>`);
+    if (p.kick_url) links.push(`<a class="steam-link sl-kick" href="${p.kick_url}" target="_blank" rel="noopener">Kick ↗</a>`);
+    if (p.youtube_url) links.push(`<a class="steam-link sl-yt" href="${p.youtube_url}" target="_blank" rel="noopener">YouTube ↗</a>`);
+    if (p.faceit_url) links.push(`<a class="steam-link sl-faceit" href="${p.faceit_url}" target="_blank" rel="noopener">FACEIT ↗</a>`);
+    if (p.twitter_url) links.push(`<a class="steam-link sl-x" href="${p.twitter_url}" target="_blank" rel="noopener">X / Twitter ↗</a>`);
+    if (p.instagram_url) links.push(`<a class="steam-link sl-ig" href="${p.instagram_url}" target="_blank" rel="noopener">Instagram ↗</a>`);
     return links.length ? `<div class="social-links-row">${links.join('')}</div>` : '';
   }
 
   function openP(id) {
-    const p = players.find(x => x.id === id);
+    const p = players.find(x => String(x.id) === String(id));
     if (!p) return;
     const dpiNum = Number(p.dpi) || 0;
     const sensNum = Number(p.sens) || 0;
@@ -530,8 +534,8 @@
 
       ${sessionUser ? `
         <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
-          <button class="btn-sec" onclick="openPlayerForm('${p.id}')">✏️ Edit Player</button>
-          <button class="btn-danger" onclick="deletePlayer('${p.id}')">🗑️ Delete Player</button>
+          <button class="btn-sec" onclick="openPlayerForm('${p.id}')">Edit Player</button>
+          <button class="btn-danger" onclick="deletePlayer('${p.id}')">Delete Player</button>
         </div>
       ` : ''}
 
@@ -621,7 +625,7 @@
   }
 
   function openPlayerForm(id) {
-    const existing = id ? players.find(x => x.id === id) : null;
+    const existing = id ? players.find(x => String(x.id) === String(id)) : null;
     const vs = (existing && existing.video_settings) ? existing.video_settings : {};
     const va = (existing && existing.video_advanced) ? existing.video_advanced : ((existing && existing.video) ? existing.video : {});
     const curRes = existing ? (existing.res || '1280x960') : '1280x960';
