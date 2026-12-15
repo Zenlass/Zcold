@@ -295,6 +295,7 @@
   let page = 1;
 
   const DATA = [
+    // ==================== PAGE 1 (1-10) ====================
     { id:'kennys', cat:'pro', name:'kennyS', team:'CS:GO Legend', status:'Retired', photo:'kennys.jpg', dpi:400, sens:2.20, hz:2000, res:'1024x768', aspect:'4:3 Black Bars', ch:'CS-acWy2-5hUSy-RCSLF-DqjWD-U647M', vm:'viewmodel_fov 68; viewmodel_offset_x 2; viewmodel_offset_y 2; viewmodel_offset_z -2', gear:{ Mouse:'Razer DeathAdder V4 Pro', Keyboard:'Razer Huntsman V3 Pro', Monitor:'ZOWIE XL2566K', Headset:'Razer BlackShark V2 Pro', Mousepad:'SteelSeries QcK Heavy' }, pc:{ CPU:'Intel Core i9-13900K', GPU:'NVIDIA RTX 4090' } },
     { id:'im', cat:'pro', name:'iM', team:'Natus Vincere', status:'Active', photo:'im.jpg', dpi:400, sens:1.95, hz:2000, res:'1280x960', aspect:'4:3 Stretched', vm:'viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5', gear:{ Mouse:'Logitech G Pro X3 SUPERSTRIKE', Keyboard:'Logitech G Pro X TKL', Monitor:'ZOWIE XL2586X+', Headset:'Logitech G Pro X 2', Mousepad:'ZOWIE G-SR-SE' }, pc:{ CPU:'AMD Ryzen 7 9800X3D', GPU:'NVIDIA RTX 4090' } },
     { id:'s1mple', cat:'pro', name:'s1mple', team:'BC.Game', status:'Active', photo:'s1mple.jpg', dpi:400, sens:3.09, hz:1000, res:'1280x960', aspect:'4:3 Stretched', vm:'viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5', gear:{ Mouse:'Logitech G Pro X Superlight 2', Keyboard:'Logitech G Pro X TKL', Monitor:'ZOWIE XL2586X+ (600Hz)', Headset:'SteelSeries Arctis Nova Pro', Mousepad:'Hator' }, pc:{ CPU:'AMD Ryzen 7 7800X3D', GPU:'NVIDIA RTX 4090' } },
@@ -306,6 +307,7 @@
     { id:'xantares', cat:'pro', name:'XANTARES', team:'Aurora', status:'Active', photo:'xantares.jpg', dpi:400, sens:2.30, hz:1000, res:'1024x768', aspect:'4:3 Stretched', ch:'CSGO-xbpe2-E24RJ-YXNuO-pQvt8-ppNAK', vm:'viewmodel_fov 60; viewmodel_offset_x 1; viewmodel_offset_y 1; viewmodel_offset_z -1', gear:{ Mouse:'ZOWIE FK1-C', Keyboard:'Corsair K70 RGB TKL', Monitor:'ZOWIE XL2586X (540Hz)', Headset:'HyperX Cloud III Wireless', Mousepad:'Logitech G640' }, pc:{ CPU:'Intel Core i9-14900KS', GPU:'NVIDIA RTX 5090' } },
     { id:'w0nderful', cat:'pro', name:'w0nderful', team:'Natus Vincere', status:'Active', photo:'w0nderful.jpg', dpi:400, sens:3.09, hz:1000, res:'1280x960', aspect:'4:3 Stretched', vm:'viewmodel_fov 68; viewmodel_offset_x 2.5; viewmodel_offset_y 0; viewmodel_offset_z -1.5', gear:{ Mouse:'Logitech G Pro X Superlight 2', Keyboard:'Logitech G Pro X TKL', Monitor:'ZOWIE XL2586X+', Headset:'Logitech G Pro X 2', Mousepad:'ZOWIE G-SR-SE' }, pc:{ CPU:'AMD Ryzen 7 9800X3D', GPU:'NVIDIA RTX 4090' } },
 
+    // ==================== PAGE 2 (11-20) ====================
     { id:'donk', cat:'pro', name:'donk', team:'Team Spirit', status:'Active', photo:'donk.jpg', dpi:800, sens:1.25, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'ZOWIE x donk Mouse', Keyboard:'Wooting 80HE+ (Donk)', Monitor:'ZOWIE XL2586X+ (600Hz)', Headset:'HyperX Cloud III', Mousepad:'SteelSeries QcK+' }, pc:{ CPU:'Intel Core i9-13900K', GPU:'NVIDIA RTX 4080 Super' } },
     { id:'ropz', cat:'pro', name:'ropz', team:'Team Vitality', status:'Active', photo:'ropz.jpg', dpi:400, sens:1.77, hz:1000, res:'1920x1080', aspect:'16:9 Native', gear:{ Mouse:'Razer DeathAdder V3 HyperSpeed', Keyboard:'ASUS ROG Falchion Ace 75 HE', Monitor:'ZOWIE XL2586X+', Headset:'SteelSeries Arctis Nova Pro', Mousepad:'VAXEE PA Black' }, pc:{ CPU:'AMD Ryzen 7 9800X3D', GPU:'NVIDIA RTX 4090' } },
     { id:'flamez', cat:'pro', name:'flameZ', team:'Team Vitality', status:'Active', photo:'flamez.jpg', dpi:400, sens:2.20, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'ZOWIE EC2-DW Black', Keyboard:'ASUS ROG Falchion Ace 75 HE', Monitor:'ZOWIE XL2586X+', Headset:'Logitech G Pro X', Mousepad:'ASUS ROG Hone Control' }, pc:{ CPU:'AMD Ryzen 7 9800X3D', GPU:'NVIDIA RTX 4090' } },
@@ -317,7 +319,8 @@
     { id:'tn1r', cat:'pro', name:'tN1R', team:'Team Spirit', status:'Active', photo:'tn1r.jpg', dpi:400, sens:2.10, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'Logitech G Pro X Superlight 2', Keyboard:'Wooting 60HE V2', Monitor:'ZOWIE XL2586X+', Headset:'HyperX Cloud III', Mousepad:'Artisan Ninja FX Zero' }, pc:{ CPU:'Intel Core i9-14900K', GPU:'NVIDIA RTX 4090' } },
     { id:'fessor', cat:'pro', name:'Fessor', team:'Tier 2 Pro', status:'Active', photo:'fessor.jpg', dpi:400, sens:1.60, hz:4000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'Lamzu Maya X Black', Keyboard:'Wooting 80HE Ghost', Monitor:'ZOWIE XL2566K (360Hz)', Headset:'HyperX Cloud II', Mousepad:'VAXEE PA FunSpark' }, pc:{ CPU:'AMD Ryzen 7 7800X3D', GPU:'NVIDIA RTX 3070' } },
 
-    { id:'dev1ce', cat:'pro', name:'dev1ce', team:'Astralis Legend', status:'Active', photo:'dev1ce.jpg', dpi:400, sens:1.88, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'Logitech G Pro X Superlight 2', Keyboard:'Logitech G Pro X TKL', Monitor:'ZOWIE XL2566K', Headset:'Logitech G Pro X 2', Mousepad:'Logitech G640' }, pc:{ CPU:'AMD Ryzen 7 7800X3D', GPU:'NVIDIA RTX 4090' } },
+    // ==================== PAGE 3 (21-30) CS:GO LEGENDS & VETERANS ====================
+    { id:'dev1ce', cat:'pro', name:'dev1ce', team:'100 Thieves / Astralis Legend', status:'Active', photo:'dev1ce.jpg', dpi:400, sens:1.88, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'Logitech G Pro X Superlight 2', Keyboard:'Logitech G Pro X TKL', Monitor:'ZOWIE XL2566K', Headset:'Logitech G Pro X 2', Mousepad:'Logitech G640' }, pc:{ CPU:'AMD Ryzen 7 7800X3D', GPU:'NVIDIA RTX 4090' } },
     { id:'fallen', cat:'pro', name:'FalleN', team:'FURIA / SK Legend', status:'Active', photo:'fallen.jpg', dpi:400, sens:2.20, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'ZOWIE EC1-CW', Keyboard:'Logitech G Pro X TKL', Monitor:'ZOWIE XL2586X+', Headset:'Logitech G Pro X 2', Mousepad:'Fallen Gear' }, pc:{ CPU:'Intel Core i9-14900K', GPU:'NVIDIA RTX 4090' } },
     { id:'coldzera', cat:'pro', name:'coldzera', team:'SK / Luminosity Legend', status:'Active', photo:'coldzera.jpg', dpi:800, sens:1.10, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'ZOWIE ZA12-C', Keyboard:'Razer Huntsman V3 Pro', Monitor:'ZOWIE XL2566K', Headset:'HyperX Cloud II', Mousepad:'ZOWIE G-SR' }, pc:{ CPU:'Intel Core i9-13900K', GPU:'NVIDIA RTX 4080' } },
     { id:'olofmeister', cat:'pro', name:'olofmeister', team:'Fnatic / FaZe Legend', status:'Retired', photo:'olofmeister.jpg', dpi:400, sens:1.70, hz:1000, res:'1024x768', aspect:'4:3 Black Bars', gear:{ Mouse:'SteelSeries Rival / Superlight', Keyboard:'SteelSeries Apex Pro', Monitor:'ZOWIE XL2566K', Headset:'SteelSeries Arctis Nova Pro', Mousepad:'SteelSeries QcK Heavy' }, pc:{ CPU:'Intel Core i9-13900K', GPU:'NVIDIA RTX 4090' } },
@@ -328,6 +331,19 @@
     { id:'stewie2k', cat:'pro', name:'Stewie2K', team:'Cloud9 Major Winner', status:'Retired', photo:'stewie2k.jpg', dpi:450, sens:1.85, hz:1000, res:'1024x768', aspect:'4:3 Stretched', gear:{ Mouse:'Logitech G Pro X Superlight 2', Keyboard:'Wooting 60HE', Monitor:'ZOWIE XL2566K', Headset:'Logitech G Pro X 2', Mousepad:'SteelSeries QcK Heavy' }, pc:{ CPU:'AMD Ryzen 7 7800X3D', GPU:'NVIDIA RTX 4090' } },
     { id:'shroud', cat:'pro', name:'shroud', team:'Cloud9 Legend', status:'Retired', photo:'shroud.jpg', dpi:450, sens:2.40, hz:1000, res:'1920x1080', aspect:'16:9 Native', gear:{ Mouse:'Logitech G303 Shroud Edition', Keyboard:'Logitech G Pro X', Monitor:'ASUS ROG Swift 360Hz', Headset:'Logitech G Pro X 2', Mousepad:'Logitech G840 Shroud' }, pc:{ CPU:'Intel Core i9-14900K', GPU:'NVIDIA RTX 4090' } },
 
+    // ==================== PAGE 4 (31-40) TIER 1 / TIER 2 ROSTERS ====================
+    { id:'mezii', cat:'pro', name:'mezii', team:'Team Vitality', status:'Active', photo:'mezii.jpg', dpi:0, sens:0, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'-', Keyboard:'-', Monitor:'-', Headset:'-', Mousepad:'-' }, pc:{ CPU:'-', GPU:'-' } },
+    { id:'magixx', cat:'pro', name:'magixx', team:'Team Spirit', status:'Active', photo:'magixx.jpg', dpi:0, sens:0, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'-', Keyboard:'-', Monitor:'-', Headset:'-', Mousepad:'-' }, pc:{ CPU:'-', GPU:'-' } },
+    { id:'zont1x', cat:'pro', name:'zont1x', team:'Team Spirit', status:'Active', photo:'zont1x.jpg', dpi:0, sens:0, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'-', Keyboard:'-', Monitor:'-', Headset:'-', Mousepad:'-' }, pc:{ CPU:'-', GPU:'-' } },
+    { id:'rain', cat:'pro', name:'rain', team:'100 Thieves / FaZe Legend', status:'Active', photo:'rain.jpg', dpi:0, sens:0, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'-', Keyboard:'-', Monitor:'-', Headset:'-', Mousepad:'-' }, pc:{ CPU:'-', GPU:'-' } },
+    { id:'gla1ve', cat:'pro', name:'gla1ve', team:'100 Thieves / Astralis Legend', status:'Active', photo:'gla1ve.jpg', dpi:0, sens:0, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'-', Keyboard:'-', Monitor:'-', Headset:'-', Mousepad:'-' }, pc:{ CPU:'-', GPU:'-' } },
+    { id:'tabsen', cat:'pro', name:'tabseN', team:'BIG', status:'Active', photo:'tabsen.jpg', dpi:0, sens:0, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'-', Keyboard:'-', Monitor:'-', Headset:'-', Mousepad:'-' }, pc:{ CPU:'-', GPU:'-' } },
+    { id:'blamef', cat:'pro', name:'BlameF', team:'BIG', status:'Active', photo:'blamef.jpg', dpi:0, sens:0, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'-', Keyboard:'-', Monitor:'-', Headset:'-', Mousepad:'-' }, pc:{ CPU:'-', GPU:'-' } },
+    { id:'cadian', cat:'pro', name:'cadiaN', team:'OG', status:'Active', photo:'cadian.jpg', dpi:0, sens:0, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'-', Keyboard:'-', Monitor:'-', Headset:'-', Mousepad:'-' }, pc:{ CPU:'-', GPU:'-' } },
+    { id:'blitz', cat:'pro', name:'bLitz', team:'The MongolZ', status:'Active', photo:'blitz.jpg', dpi:0, sens:0, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'-', Keyboard:'-', Monitor:'-', Headset:'-', Mousepad:'-' }, pc:{ CPU:'-', GPU:'-' } },
+    { id:'910', cat:'pro', name:'910', team:'The MongolZ', status:'Active', photo:'910.jpg', dpi:0, sens:0, hz:1000, res:'1280x960', aspect:'4:3 Stretched', gear:{ Mouse:'-', Keyboard:'-', Monitor:'-', Headset:'-', Mousepad:'-' }, pc:{ CPU:'-', GPU:'-' } },
+
+    // ==================== COMMUNITY PLAYERS ====================
     {
       id:'zcold', cat:'community', name:'Zcold', team:'Founder • ZCOLD', status:'Active',
       photo:'zenlass.jpg',
@@ -392,23 +408,26 @@
     if (page > totalPages) page = totalPages;
 
     const slice = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
-    document.getElementById('list').innerHTML = slice.map(p => `
-      <div class="p-card" onclick="openP('${p.id}')">
-        <div class="p-top">
-          ${avatar(p)}
-          <span class="status-pill ${statusClass(p.status)}">${p.status}</span>
-        </div>
-        <div class="p-body">
-          <div class="p-team">${p.team}</div>
-          <div class="p-name">${p.name}</div>
-          <div class="pills">
-            <span class="pill">DPI: ${p.dpi}</span>
-            <span class="pill">Sens: ${p.sens}</span>
-            <span class="pill">eDPI: ${Math.round(p.dpi * p.sens)}</span>
+    document.getElementById('list').innerHTML = slice.map(p => {
+      const edpi = (p.dpi && p.sens) ? Math.round(p.dpi * p.sens) : '-';
+      return `
+        <div class="p-card" onclick="openP('${p.id}')">
+          <div class="p-top">
+            ${avatar(p)}
+            <span class="status-pill ${statusClass(p.status)}">${p.status}</span>
+          </div>
+          <div class="p-body">
+            <div class="p-team">${p.team}</div>
+            <div class="p-name">${p.name}</div>
+            <div class="pills">
+              <span class="pill">DPI: ${p.dpi || '-'}</span>
+              <span class="pill">Sens: ${p.sens || '-'}</span>
+              <span class="pill">eDPI: ${edpi}</span>
+            </div>
           </div>
         </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
 
     let pgHTML = '';
     for (let i = 1; i <= totalPages; i++) {
@@ -425,6 +444,7 @@
   function openP(id) {
     const p = DATA.find(x => x.id === id);
     if (!p) return;
+    const edpi = (p.dpi && p.sens) ? Math.round(p.dpi * p.sens) : '-';
     document.getElementById('m-body').innerHTML = `
       <div class="m-head">
         <div class="m-avatar">${avatar(p)}</div>
@@ -437,9 +457,9 @@
 
       <div class="sec-h">Mouse & Resolution</div>
       <div class="specs">
-        <div class="spec"><span>DPI</span><strong>${p.dpi}</strong></div>
-        <div class="spec"><span>Sensitivity</span><strong>${p.sens}</strong></div>
-        <div class="spec"><span>eDPI</span><strong>${Math.round(p.dpi * p.sens)}</strong></div>
+        <div class="spec"><span>DPI</span><strong>${p.dpi || '-'}</strong></div>
+        <div class="spec"><span>Sensitivity</span><strong>${p.sens || '-'}</strong></div>
+        <div class="spec"><span>eDPI</span><strong>${edpi}</strong></div>
         <div class="spec"><span>Hz</span><strong>${p.hz} Hz</strong></div>
         <div class="spec"><span>Resolution</span><strong>${p.res}</strong></div>
         <div class="spec"><span>Aspect</span><strong>${p.aspect}</strong></div>
