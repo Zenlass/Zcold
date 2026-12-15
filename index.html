@@ -200,12 +200,24 @@
       background: #090512; border: 1px solid var(--border); color: #fff;
       padding: 10px 12px; border-radius: 10px; font-family: inherit; font-size: 0.92rem;
     }
+    .form-sec-title {
+      grid-column: 1 / -1;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #c77dff;
+    }
     .msg { margin-top: 10px; font-size: 0.88rem; color: #ff75b0; }
     @media (max-width: 600px) { .cat-row, .form-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <header>
+
+<header>
   <div class="nav">
     <div class="logo" onclick="go('home')">ZCOLD</div>
     <div class="tabs">
@@ -324,7 +336,6 @@
     <div id="m-body"></div>
   </div>
 </div>
-
 <script>
   const SUPABASE_URL = 'https://atghyyoisiszyuwqtjkb.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_7wX4W5HErP9wCRTy9XxWTg__nqJrLIX';
@@ -430,6 +441,10 @@
     return `<div class="specs">` + entries.map(([k, v]) => `<div class="spec"><span>${k}</span><strong>${v}</strong></div>`).join('') + `</div>`;
   }
 
+  function hasData(obj) {
+    return obj && typeof obj === 'object' && Object.values(obj).some(v => v !== '' && v !== null && v !== undefined);
+  }
+
   function openP(id) {
     const p = players.find(x => x.id === id);
     if (!p) return;
@@ -467,9 +482,11 @@
 
       ${p.ch ? `<div class="sec-h">Crosshair Code</div><div class="copy-box"><code>${p.ch}</code><button class="copy-btn" onclick="cp(this, '${p.ch}')">Copy</button></div>` : ''}
       ${p.vm ? `<div class="sec-h">Viewmodel</div><div class="copy-box"><code>${p.vm}</code><button class="copy-btn" onclick="cp(this, '${p.vm}')">Copy</button></div>` : ''}
-      ${p.video ? `<div class="sec-h">Advanced Video Settings</div>${renderKV(p.video)}` : ''}
-      ${p.gear ? `<div class="sec-h">Gear & Peripherals</div>${renderKV(p.gear)}` : ''}
-      ${p.pc ? `<div class="sec-h">PC Specs</div>${renderKV(p.pc)}` : ''}
+      ${hasData(p.video_settings) ? `<div class="sec-h">Video Settings</div>${renderKV(p.video_settings)}` : ''}
+      ${hasData(p.video_advanced) ? `<div class="sec-h">Advanced Video Settings</div>${renderKV(p.video_advanced)}` : ''}
+      ${(!hasData(p.video_advanced) && hasData(p.video)) ? `<div class="sec-h">Advanced Video Settings</div>${renderKV(p.video)}` : ''}
+      ${hasData(p.gear) ? `<div class="sec-h">Gear & Peripherals</div>${renderKV(p.gear)}` : ''}
+      ${hasData(p.pc) ? `<div class="sec-h">PC Specs</div>${renderKV(p.pc)}` : ''}
     `;
     document.getElementById('modal').classList.add('open');
   }
@@ -512,8 +529,16 @@
     return JSON.parse(raw);
   }
 
+  function optSelect(id, options, selectedVal) {
+    const opts = options.map(o => `<option value="${o}" ${o === selectedVal ? 'selected' : ''}>${o || '— Nesetat —'}</option>`).join('');
+    return `<select id="${id}">${opts}</select>`;
+  }
+
   function openPlayerForm(id) {
     const existing = id ? players.find(x => x.id === id) : null;
+    const vs = (existing && existing.video_settings) ? existing.video_settings : {};
+    const va = (existing && existing.video_advanced) ? existing.video_advanced : ((existing && existing.video) ? existing.video : {});
+
     document.getElementById('m-body').innerHTML = `
       <h2 style="margin-bottom:6px;">${existing ? 'Edit Player' : 'Add Player'}</h2>
       <div class="form-grid">
@@ -534,6 +559,8 @@
         </div>
         <div class="field"><label>Team</label><input id="f-team" value="${existing ? (existing.team || '') : ''}" placeholder="Team Vitality" /></div>
         <div class="field"><label>Steam URL (opțional)</label><input id="f-steam" value="${existing ? (existing.steam_url || '') : ''}" /></div>
+
+        <div class="form-sec-title">Mouse, Crosshair & Viewmodel</div>
         <div class="field"><label>DPI</label><input id="f-dpi" type="number" value="${existing ? (existing.dpi || 0) : 800}" /></div>
         <div class="field"><label>Sensitivity</label><input id="f-sens" type="number" step="0.001" value="${existing ? (existing.sens || 0) : 1.0}" /></div>
         <div class="field"><label>Hz</label><input id="f-hz" type="number" value="${existing ? (existing.hz || 1000) : 1000}" /></div>
@@ -542,6 +569,30 @@
         <div class="field"><label>HUD</label><input id="f-hud" value="${existing ? (existing.hud || '') : ''}" /></div>
         <div class="field full"><label>Crosshair Code</label><input id="f-ch" value="${existing ? (existing.ch || '') : ''}" /></div>
         <div class="field full"><label>Viewmodel</label><input id="f-vm" value="${existing ? (existing.vm || '') : ''}" /></div>
+
+        <div class="form-sec-title">Video Settings (In-Game)</div>
+        <div class="field"><label>Display Mode</label>${optSelect('v-display', ['', 'Fullscreen', 'Windowed', 'Fullscreen Windowed'], vs['Display Mode'] || '')}</div>
+        <div class="field"><label>Aspect Ratio</label>${optSelect('v-aspect', ['', '4:3', '16:9', '16:10'], vs['Aspect Ratio'] || '')}</div>
+        <div class="field"><label>Refresh Rate</label><input id="v-refresh" value="${vs['Refresh Rate'] || ''}" placeholder="ex: 240 Hz / 360 Hz" /></div>
+        <div class="field"><label>Brightness</label><input id="v-brightness" value="${vs['Brightness'] || ''}" placeholder="ex: 100% / 110%" /></div>
+        <div class="field"><label>Laptop Power Savings</label>${optSelect('v-laptop', ['', 'Disabled', 'Enabled'], vs['Laptop Power Savings'] || '')}</div>
+
+        <div class="form-sec-title">Video Advanced (In-Game)</div>
+        <div class="field"><label>Boost Player Contrast</label>${optSelect('va-contrast', ['', 'Enabled', 'Disabled'], va['Boost Player Contrast'] || '')}</div>
+        <div class="field"><label>V-Sync</label>${optSelect('va-vsync', ['', 'Disabled', 'Enabled'], va['V-Sync'] || '')}</div>
+        <div class="field"><label>NVIDIA Reflex Low Latency</label>${optSelect('va-reflex', ['', 'Disabled', 'Enabled', 'Enabled + Boost'], va['NVIDIA Reflex'] || '')}</div>
+        <div class="field"><label>Multisampling Anti-Aliasing</label>${optSelect('va-msaa', ['', 'None', '2x MSAA', '4x MSAA', '8x MSAA', 'CMAA2'], va['MSAA'] || '')}</div>
+        <div class="field"><label>Global Shadow Quality</label>${optSelect('va-shadow', ['', 'Low', 'Medium', 'High', 'Very High'], va['Global Shadow Quality'] || '')}</div>
+        <div class="field"><label>Dynamic Shadows</label>${optSelect('va-dynshadow', ['', 'All', 'Sun Only'], va['Dynamic Shadows'] || '')}</div>
+        <div class="field"><label>Model / Texture Detail</label>${optSelect('va-model', ['', 'Low', 'Medium', 'High'], va['Model / Texture Detail'] || '')}</div>
+        <div class="field"><label>Texture Filtering Mode</label>${optSelect('va-filter', ['', 'Bilinear', 'Trilinear', 'Anisotropic 2x', 'Anisotropic 4x', 'Anisotropic 8x', 'Anisotropic 16x'], va['Texture Filtering'] || '')}</div>
+        <div class="field"><label>Shader Detail</label>${optSelect('va-shader', ['', 'Low', 'High'], va['Shader Detail'] || '')}</div>
+        <div class="field"><label>Particle Detail</label>${optSelect('va-particle', ['', 'Low', 'Medium', 'High', 'Very High'], va['Particle Detail'] || '')}</div>
+        <div class="field"><label>Ambient Occlusion</label>${optSelect('va-ao', ['', 'Disabled', 'Medium', 'High'], va['Ambient Occlusion'] || '')}</div>
+        <div class="field"><label>High Dynamic Range</label>${optSelect('va-hdr', ['', 'Performance', 'Quality'], va['HDR'] || '')}</div>
+        <div class="field full"><label>FidelityFX Super Resolution</label>${optSelect('va-fsr', ['', 'Disabled (Highest Quality)', 'Ultra Quality', 'Quality', 'Balanced', 'Performance'], va['FidelityFX'] || '')}</div>
+
+        <div class="form-sec-title">Photo, Gear & PC Specs</div>
         <div class="field full"><label>Upload Photo (player-photos bucket)</label><input id="f-photo-file" type="file" accept="image/*" /></div>
         <div class="field full"><label>Photo URL (se completează automat la upload)</label><input id="f-photo-url" value="${existing ? (existing.photo_url || '') : ''}" /></div>
         <div class="field full"><label>Gear (JSON)</label><textarea id="f-gear" rows="2">${existing ? JSON.stringify(existing.gear || {}) : '{"Mouse":"","Keyboard":"","Monitor":"","Headset":"","Mousepad":""}'}</textarea></div>
@@ -580,6 +631,30 @@
         photoUrl = pubData.publicUrl;
       }
 
+      const videoSettings = {
+        'Display Mode': document.getElementById('v-display').value,
+        'Aspect Ratio': document.getElementById('v-aspect').value,
+        'Refresh Rate': document.getElementById('v-refresh').value.trim(),
+        'Brightness': document.getElementById('v-brightness').value.trim(),
+        'Laptop Power Savings': document.getElementById('v-laptop').value
+      };
+
+      const videoAdvanced = {
+        'Boost Player Contrast': document.getElementById('va-contrast').value,
+        'V-Sync': document.getElementById('va-vsync').value,
+        'NVIDIA Reflex': document.getElementById('va-reflex').value,
+        'MSAA': document.getElementById('va-msaa').value,
+        'Global Shadow Quality': document.getElementById('va-shadow').value,
+        'Dynamic Shadows': document.getElementById('va-dynshadow').value,
+        'Model / Texture Detail': document.getElementById('va-model').value,
+        'Texture Filtering': document.getElementById('va-filter').value,
+        'Shader Detail': document.getElementById('va-shader').value,
+        'Particle Detail': document.getElementById('va-particle').value,
+        'Ambient Occlusion': document.getElementById('va-ao').value,
+        'HDR': document.getElementById('va-hdr').value,
+        'FidelityFX': document.getElementById('va-fsr').value
+      };
+
       const payload = {
         name: nameVal,
         slug: slugVal,
@@ -596,6 +671,8 @@
         ch: document.getElementById('f-ch').value.trim(),
         vm: document.getElementById('f-vm').value.trim(),
         photo_url: photoUrl,
+        video_settings: videoSettings,
+        video_advanced: videoAdvanced,
         gear: parseJSONSafe(document.getElementById('f-gear').value),
         pc: parseJSONSafe(document.getElementById('f-pc').value)
       };
