@@ -174,24 +174,21 @@
       width: 84px; height: 84px; border-radius: 18px; overflow: hidden; border: 2px solid var(--pink);
       display: flex; align-items: center; justify-content: center;
       background: linear-gradient(135deg, #27134d, #4f1343); font-size: 2rem; font-weight: 900; color: #ff75b0;
-      flex-shrink: 0;
     }
     .m-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .social-links-row {
-      display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px;
-    }
+    .social-links-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
     .steam-link {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 5px 11px; border-radius: 8px;
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 8px;
       background: rgba(157,78,221,0.22); border: 1px solid var(--purple);
-      color: #e0aaff; text-decoration: none; font-size: 0.8rem; font-weight: 700;
-      transition: 0.15s;
+      color: #e0aaff; text-decoration: none; font-size: 0.8rem; font-weight: 700; transition: 0.15s;
     }
-    .steam-link:hover { border-color: var(--pink); color: #fff; transform: translateY(-1px); }
-    .link-twitch { background: rgba(145, 70, 255, 0.22); border-color: #9146ff; color: #d8b4fe; }
-    .link-kick { background: rgba(83, 252, 24, 0.15); border-color: #53fc18; color: #bbf7d0; }
-    .link-youtube { background: rgba(255, 0, 0, 0.18); border-color: #ef4444; color: #fecaca; }
-    .link-steam { background: rgba(56, 189, 248, 0.16); border-color: #38bdf8; color: #bae6fd; }
+    .steam-link:hover { filter: brightness(1.18); transform: translateY(-1px); }
+    .sl-twitch { background: rgba(145, 70, 255, 0.22); border-color: #9146ff; color: #d8b4fe; }
+    .sl-kick { background: rgba(83, 252, 24, 0.16); border-color: #53fc18; color: #86efac; }
+    .sl-yt { background: rgba(255, 0, 0, 0.2); border-color: #ef4444; color: #fca5a5; }
+    .sl-faceit { background: rgba(255, 85, 0, 0.2); border-color: #ff5500; color: #fdba74; }
+    .sl-x { background: rgba(255, 255, 255, 0.1); border-color: rgba(255,255,255,0.35); color: #f8fafc; }
+    .sl-ig { background: rgba(236, 72, 153, 0.2); border-color: #ec4899; color: #f9a8d4; }
     .sec-h { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 1px; color: #ff75b0; margin: 18px 0 8px; font-weight: 800; }
     .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px; }
     .spec { background: rgba(255,255,255,0.04); border: 1px solid var(--border); padding: 10px; border-radius: 10px; }
@@ -239,7 +236,6 @@
     </div>
   </div>
 </header>
-
 <main>
   <section id="p-home" class="page active">
     <div class="hero">
@@ -359,6 +355,26 @@
   let players = [];
   let sessionUser = null;
 
+  const RES_OPTIONS = [
+    '1280x960',
+    '1024x768',
+    '1920x1080',
+    '1440x1080',
+    '1152x864',
+    '1280x1024',
+    '1680x1050',
+    '1600x900',
+    '1280x800',
+    '800x600',
+    '2560x1440'
+  ];
+
+  const SCALING_OPTIONS = [
+    'Stretched',
+    'Black Bars',
+    'Native'
+  ];
+
   function closeModal() {
     document.getElementById('modal').classList.remove('open');
   }
@@ -388,6 +404,25 @@
     if (s === 'Retired') return 'st-retired';
     if (s === 'Benched') return 'st-benched';
     return 'st-active';
+  }
+
+  function inferScaling(p) {
+    if (p.scaling_mode) return p.scaling_mode;
+    const asp = (p.aspect || '').toLowerCase();
+    if (asp.includes('stretched')) return 'Stretched';
+    if (asp.includes('black')) return 'Black Bars';
+    if (asp.includes('native') || asp.includes('16:9')) return 'Native';
+    return '';
+  }
+
+  function inferAspectRatio(p) {
+    const vs = p.video_settings || {};
+    if (vs['Aspect Ratio']) return vs['Aspect Ratio'];
+    const asp = (p.aspect || '');
+    if (asp.includes('4:3')) return '4:3';
+    if (asp.includes('16:9')) return '16:9';
+    if (asp.includes('16:10')) return '16:10';
+    return '';
   }
 
   async function loadPlayers() {
@@ -457,18 +492,16 @@
     return obj && typeof obj === 'object' && Object.values(obj).some(v => v !== '' && v !== null && v !== undefined);
   }
 
-  function renderSocialLinks(p) {
-    const s = p.socials || {};
+  function renderPlayerLinks(p) {
     const links = [];
-    if (p.steam_url) links.push(`<a class="steam-link link-steam" href="${p.steam_url}" target="_blank">🎮 Steam ↗</a>`);
-    if (s.Twitch) links.push(`<a class="steam-link link-twitch" href="${s.Twitch}" target="_blank">🟣 Twitch ↗</a>`);
-    if (s.Kick) links.push(`<a class="steam-link link-kick" href="${s.Kick}" target="_blank">🟢 Kick ↗</a>`);
-    if (s.YouTube) links.push(`<a class="steam-link link-youtube" href="${s.YouTube}" target="_blank">▶️ YouTube ↗</a>`);
-    if (s.TikTok) links.push(`<a class="steam-link" href="${s.TikTok}" target="_blank">🎵 TikTok ↗</a>`);
-    if (s.X) links.push(`<a class="steam-link" href="${s.X}" target="_blank">𝕏 Twitter ↗</a>`);
-    if (s.Instagram) links.push(`<a class="steam-link" href="${s.Instagram}" target="_blank">📸 Instagram ↗</a>`);
-    if (!links.length) return '';
-    return `<div class="social-links-row">${links.join('')}</div>`;
+    if (p.steam_url) links.push(`<a class="steam-link" href="${p.steam_url}" target="_blank" rel="noopener">🎮 Steam ↗</a>`);
+    if (p.twitch_url) links.push(`<a class="steam-link sl-twitch" href="${p.twitch_url}" target="_blank" rel="noopener">🟣 Twitch ↗</a>`);
+    if (p.kick_url) links.push(`<a class="steam-link sl-kick" href="${p.kick_url}" target="_blank" rel="noopener">🟢 Kick ↗</a>`);
+    if (p.youtube_url) links.push(`<a class="steam-link sl-yt" href="${p.youtube_url}" target="_blank" rel="noopener">▶️ YouTube ↗</a>`);
+    if (p.faceit_url) links.push(`<a class="steam-link sl-faceit" href="${p.faceit_url}" target="_blank" rel="noopener">🟠 FACEIT ↗</a>`);
+    if (p.twitter_url) links.push(`<a class="steam-link sl-x" href="${p.twitter_url}" target="_blank" rel="noopener">𝕏 X / Twitter ↗</a>`);
+    if (p.instagram_url) links.push(`<a class="steam-link sl-ig" href="${p.instagram_url}" target="_blank" rel="noopener">📸 Instagram ↗</a>`);
+    return links.length ? `<div class="social-links-row">${links.join('')}</div>` : '';
   }
 
   function openP(id) {
@@ -477,17 +510,21 @@
     const dpiNum = Number(p.dpi) || 0;
     const sensNum = Number(p.sens) || 0;
     const edpi = (dpiNum && sensNum) ? Math.round(dpiNum * sensNum) : '-';
-    const vs = p.video_settings || {};
-    const resVal = p.res || vs['Resolution'] || '-';
-    const aspectVal = p.aspect || [vs['Aspect Ratio'], vs['Scaling Mode']].filter(Boolean).join(' ') || '-';
+    const scaling = inferScaling(p);
+    const aspectRatio = inferAspectRatio(p);
+    const aspectDisplay = p.aspect || (aspectRatio && scaling ? `${aspectRatio} ${scaling}` : (aspectRatio || '-'));
+
+    const vsDisplay = Object.assign({}, p.video_settings || {});
+    if (p.res && !vsDisplay['Resolution']) vsDisplay['Resolution'] = p.res;
+    if (scaling && !vsDisplay['Scaling Mode']) vsDisplay['Scaling Mode'] = scaling;
 
     document.getElementById('m-body').innerHTML = `
       <div class="m-head">
         <div class="m-avatar">${avatar(p)}</div>
-        <div>
+        <div style="flex:1; min-width:220px;">
           <div class="p-team">${p.team || ''} • <span style="color:#fff">${p.status || 'Active'}</span></div>
           <h2 style="font-size:1.9rem;">${p.name}</h2>
-          ${renderSocialLinks(p)}
+          ${renderPlayerLinks(p)}
         </div>
       </div>
 
@@ -504,14 +541,15 @@
         <div class="spec"><span>Sensitivity</span><strong>${sensNum || '-'}</strong></div>
         <div class="spec"><span>eDPI</span><strong>${edpi}</strong></div>
         <div class="spec"><span>Hz</span><strong>${p.hz || 1000} Hz</strong></div>
-        <div class="spec"><span>Resolution</span><strong>${resVal}</strong></div>
-        <div class="spec"><span>Aspect & Scaling</span><strong>${aspectVal}</strong></div>
+        <div class="spec"><span>Resolution</span><strong>${p.res || '-'}</strong></div>
+        <div class="spec"><span>Aspect Ratio</span><strong>${aspectRatio || aspectDisplay}</strong></div>
+        <div class="spec"><span>Scaling Mode</span><strong>${scaling || '-'}</strong></div>
         ${p.hud ? `<div class="spec"><span>HUD Scale</span><strong>${p.hud}</strong></div>` : ''}
       </div>
 
       ${p.ch ? `<div class="sec-h">Crosshair Code</div><div class="copy-box"><code>${p.ch}</code><button class="copy-btn" onclick="cp(this, '${p.ch}')">Copy</button></div>` : ''}
       ${p.vm ? `<div class="sec-h">Viewmodel</div><div class="copy-box"><code>${p.vm}</code><button class="copy-btn" onclick="cp(this, '${p.vm}')">Copy</button></div>` : ''}
-      ${hasData(p.video_settings) ? `<div class="sec-h">Video Settings</div>${renderKV(p.video_settings)}` : ''}
+      ${hasData(vsDisplay) ? `<div class="sec-h">Video Settings</div>${renderKV(vsDisplay)}` : ''}
       ${hasData(p.video_advanced) ? `<div class="sec-h">Advanced Video Settings</div>${renderKV(p.video_advanced)}` : ''}
       ${(!hasData(p.video_advanced) && hasData(p.video)) ? `<div class="sec-h">Advanced Video Settings</div>${renderKV(p.video)}` : ''}
       ${hasData(p.gear) ? `<div class="sec-h">Gear & Peripherals</div>${renderKV(p.gear)}` : ''}
@@ -563,36 +601,38 @@
     return `<select id="${id}">${opts}</select>`;
   }
 
-  function syncAspectRes() {
+  function syncAspectFields() {
     const ar = document.getElementById('v-aspect').value;
     const sc = document.getElementById('v-scaling').value;
-    const rs = document.getElementById('v-res').value;
-    const topRes = document.getElementById('f-res');
-    const topAsp = document.getElementById('f-aspect');
-    if (rs && topRes) topRes.value = rs;
-    const combined = [ar, sc].filter(Boolean).join(' ');
-    if (combined && topAsp) topAsp.value = combined;
+    const aspectInput = document.getElementById('f-aspect');
+    if (ar && sc) {
+      aspectInput.value = `${ar} ${sc}`;
+    } else if (ar) {
+      aspectInput.value = ar;
+    }
+  }
+
+  function syncResolutionField() {
+    const sel = document.getElementById('v-res-select').value;
+    const resInput = document.getElementById('f-res');
+    if (sel) {
+      resInput.value = sel;
+    }
   }
 
   function openPlayerForm(id) {
     const existing = id ? players.find(x => x.id === id) : null;
     const vs = (existing && existing.video_settings) ? existing.video_settings : {};
     const va = (existing && existing.video_advanced) ? existing.video_advanced : ((existing && existing.video) ? existing.video : {});
-    const soc = (existing && existing.socials) ? existing.socials : {};
-
-    // Deducem automat Aspect Ratio, Scaling Mode și Resolution dacă sunt salvate doar sus în f-aspect / f-res
-    const rawAspect = (existing && existing.aspect) ? existing.aspect : '';
-    const initAspectRatio = vs['Aspect Ratio'] || (rawAspect.includes('16:10') ? '16:10' : rawAspect.includes('16:9') ? '16:9' : rawAspect.includes('4:3') ? '4:3' : '4:3');
-    const initScaling = vs['Scaling Mode'] || (rawAspect.toLowerCase().includes('black') ? 'Black Bars' : rawAspect.toLowerCase().includes('native') ? 'Native' : 'Stretched');
-    const initRes = vs['Resolution'] || (existing && existing.res) || '1280x960';
-
-    const resList = ['', '1280x960', '1024x768', '1152x864', '1440x1080', '800x600', '1920x1080', '1280x720', '2560x1440', '1680x1050', '1440x900', '1280x800'];
+    const curRes = existing ? (existing.res || '1280x960') : '1280x960';
+    const curAspect = existing ? inferAspectRatio(existing) : '4:3';
+    const curScaling = existing ? inferScaling(existing) : 'Stretched';
 
     document.getElementById('m-body').innerHTML = `
       <h2 style="margin-bottom:6px;">${existing ? 'Edit Player' : 'Add Player'}</h2>
       <div class="form-grid">
         <div class="field"><label>Name</label><input id="f-name" value="${existing ? existing.name : ''}" placeholder="ex: m0NESY" /></div>
-        <div class="field"><label>Slug (unic, fără spații)</label><input id="f-slug" value="${existing ? existing.slug : ''}" placeholder="ex: m0nesy-2" /></div>
+        <div class="field"><label>Slug (unic, fără spații)</label><input id="f-slug" value="${existing ? existing.slug : ''}" placeholder="ex: m0nesy" /></div>
         <div class="field"><label>Category</label>
           <select id="f-cat">
             <option value="pro" ${(!existing || existing.cat === 'pro') ? 'selected' : ''}>pro</option>
@@ -606,32 +646,49 @@
             <option value="Retired" ${(existing && existing.status === 'Retired') ? 'selected' : ''}>Retired</option>
           </select>
         </div>
-        <div class="field full"><label>Team</label><input id="f-team" value="${existing ? (existing.team || '') : ''}" placeholder="Team Vitality" /></div>
+        <div class="field full"><label>Team</label><input id="f-team" value="${existing ? (existing.team || '') : ''}" placeholder="Team Vitality / Falcons / NAVI" /></div>
 
-        <div class="form-sec-title">Steam, Stream & Social Links</div>
+        <div class="form-sec-title">Socials, Steam & Streaming</div>
         <div class="field"><label>Steam URL</label><input id="f-steam" value="${existing ? (existing.steam_url || '') : ''}" placeholder="https://steamcommunity.com/id/..." /></div>
-        <div class="field"><label>Twitch URL</label><input id="s-twitch" value="${soc.Twitch || ''}" placeholder="https://www.twitch.tv/..." /></div>
-        <div class="field"><label>Kick URL</label><input id="s-kick" value="${soc.Kick || ''}" placeholder="https://kick.com/..." /></div>
-        <div class="field"><label>YouTube URL</label><input id="s-youtube" value="${soc.YouTube || ''}" placeholder="https://www.youtube.com/@..." /></div>
-        <div class="field"><label>TikTok URL</label><input id="s-tiktok" value="${soc.TikTok || ''}" placeholder="https://www.tiktok.com/@..." /></div>
-        <div class="field"><label>X (Twitter) URL</label><input id="s-x" value="${soc.X || ''}" placeholder="https://x.com/..." /></div>
-        <div class="field full"><label>Instagram URL</label><input id="s-ig" value="${soc.Instagram || ''}" placeholder="https://www.instagram.com/..." /></div>
+        <div class="field"><label>Twitch URL</label><input id="f-twitch" value="${existing ? (existing.twitch_url || '') : ''}" placeholder="https://www.twitch.tv/..." /></div>
+        <div class="field"><label>Kick URL</label><input id="f-kick" value="${existing ? (existing.kick_url || '') : ''}" placeholder="https://kick.com/..." /></div>
+        <div class="field"><label>YouTube URL</label><input id="f-youtube" value="${existing ? (existing.youtube_url || '') : ''}" placeholder="https://www.youtube.com/@..." /></div>
+        <div class="field"><label>FACEIT URL</label><input id="f-faceit" value="${existing ? (existing.faceit_url || '') : ''}" placeholder="https://www.faceit.com/en/players/..." /></div>
+        <div class="field"><label>X / Twitter URL</label><input id="f-twitter" value="${existing ? (existing.twitter_url || '') : ''}" placeholder="https://x.com/..." /></div>
+        <div class="field full"><label>Instagram URL</label><input id="f-instagram" value="${existing ? (existing.instagram_url || '') : ''}" placeholder="https://www.instagram.com/..." /></div>
 
         <div class="form-sec-title">Mouse, Crosshair & Viewmodel</div>
         <div class="field"><label>DPI</label><input id="f-dpi" type="number" value="${existing ? (existing.dpi || 0) : 800}" /></div>
         <div class="field"><label>Sensitivity</label><input id="f-sens" type="number" step="0.001" value="${existing ? (existing.sens || 0) : 1.0}" /></div>
         <div class="field"><label>Hz</label><input id="f-hz" type="number" value="${existing ? (existing.hz || 1000) : 1000}" /></div>
-        <div class="field"><label>Resolution (Rezumat)</label><input id="f-res" value="${initRes}" placeholder="ex: 1280x960" /></div>
-        <div class="field"><label>Aspect & Scaling (Rezumat)</label><input id="f-aspect" value="${existing ? (existing.aspect || '4:3 Stretched') : '4:3 Stretched'}" placeholder="ex: 4:3 Stretched / 4:3 Black Bars" /></div>
-        <div class="field"><label>HUD</label><input id="f-hud" value="${existing ? (existing.hud || '') : ''}" /></div>
+        <div class="field"><label>HUD Scale</label><input id="f-hud" value="${existing ? (existing.hud || '') : ''}" placeholder="ex: 1.0" /></div>
         <div class="field full"><label>Crosshair Code</label><input id="f-ch" value="${existing ? (existing.ch || '') : ''}" /></div>
         <div class="field full"><label>Viewmodel</label><input id="f-vm" value="${existing ? (existing.vm || '') : ''}" /></div>
 
-        <div class="form-sec-title">Video Settings (In-Game & Display Scaling)</div>
+        <div class="form-sec-title">Video Settings & Resolution</div>
         <div class="field"><label>Display Mode</label>${optSelect('v-display', ['', 'Fullscreen', 'Windowed', 'Fullscreen Windowed'], vs['Display Mode'] || 'Fullscreen')}</div>
-        <div class="field"><label>Aspect Ratio</label>${optSelect('v-aspect', ['', '4:3', '16:9', '16:10'], initAspectRatio)}</div>
-        <div class="field"><label>Resolution</label>${optSelect('v-res', resList, resList.includes(initRes) ? initRes : '')}</div>
-        <div class="field"><label>Scaling Mode (Stretched / Black Bars)</label>${optSelect('v-scaling', ['', 'Stretched', 'Black Bars', 'Native'], initScaling)}</div>
+        <div class="field"><label>Aspect Ratio</label>
+          <select id="v-aspect" onchange="syncAspectFields()">
+            <option value="" ${!curAspect ? 'selected' : ''}>— Nesetat —</option>
+            <option value="4:3" ${curAspect === '4:3' ? 'selected' : ''}>4:3</option>
+            <option value="16:9" ${curAspect === '16:9' ? 'selected' : ''}>16:9</option>
+            <option value="16:10" ${curAspect === '16:10' ? 'selected' : ''}>16:10</option>
+          </select>
+        </div>
+        <div class="field"><label>Resolution (Alege din listă)</label>
+          <select id="v-res-select" onchange="syncResolutionField()">
+            <option value="">— Custom (scrie mai jos) —</option>
+            ${RES_OPTIONS.map(r => `<option value="${r}" ${r === curRes ? 'selected' : ''}>${r}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field"><label>Resolution (Valoare exactă)</label><input id="f-res" value="${curRes}" placeholder="ex: 1280x960" /></div>
+        <div class="field"><label>Scaling Mode (Stretched / Black Bars)</label>
+          <select id="v-scaling" onchange="syncAspectFields()">
+            <option value="" ${!curScaling ? 'selected' : ''}>— Nesetat —</option>
+            ${SCALING_OPTIONS.map(s => `<option value="${s}" ${s === curScaling ? 'selected' : ''}>${s}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field"><label>Aspect Label (afișat pe profil)</label><input id="f-aspect" value="${existing ? (existing.aspect || '4:3 Stretched') : '4:3 Stretched'}" placeholder="ex: 4:3 Stretched / 4:3 Black Bars" /></div>
         <div class="field"><label>Refresh Rate</label><input id="v-refresh" value="${vs['Refresh Rate'] || ''}" placeholder="ex: 240 Hz / 360 Hz / 540 Hz" /></div>
         <div class="field"><label>Brightness</label><input id="v-brightness" value="${vs['Brightness'] || ''}" placeholder="ex: 100% / 110%" /></div>
         <div class="field full"><label>Laptop Power Savings</label>${optSelect('v-laptop', ['', 'Disabled', 'Enabled'], vs['Laptop Power Savings'] || 'Disabled')}</div>
@@ -663,12 +720,6 @@
       </div>
       <div class="msg" id="f-msg"></div>
     `;
-
-    ['v-aspect', 'v-res', 'v-scaling'].forEach(selId => {
-      const el = document.getElementById(selId);
-      if (el) el.addEventListener('change', syncAspectRes);
-    });
-
     document.getElementById('modal').classList.add('open');
   }
 
@@ -696,15 +747,15 @@
         photoUrl = pubData.publicUrl;
       }
 
-      const vAspect = document.getElementById('v-aspect').value;
-      const vRes = document.getElementById('v-res').value || document.getElementById('f-res').value.trim();
-      const vScaling = document.getElementById('v-scaling').value;
+      const resVal = document.getElementById('f-res').value.trim();
+      const aspectRatioVal = document.getElementById('v-aspect').value;
+      const scalingVal = document.getElementById('v-scaling').value;
 
       const videoSettings = {
         'Display Mode': document.getElementById('v-display').value,
-        'Aspect Ratio': vAspect,
-        'Resolution': vRes,
-        'Scaling Mode': vScaling,
+        'Aspect Ratio': aspectRatioVal,
+        'Resolution': resVal,
+        'Scaling Mode': scalingVal,
         'Refresh Rate': document.getElementById('v-refresh').value.trim(),
         'Brightness': document.getElementById('v-brightness').value.trim(),
         'Laptop Power Savings': document.getElementById('v-laptop').value
@@ -726,18 +777,6 @@
         'FidelityFX': document.getElementById('va-fsr').value
       };
 
-      const socials = {
-        Twitch: document.getElementById('s-twitch').value.trim(),
-        Kick: document.getElementById('s-kick').value.trim(),
-        YouTube: document.getElementById('s-youtube').value.trim(),
-        TikTok: document.getElementById('s-tiktok').value.trim(),
-        X: document.getElementById('s-x').value.trim(),
-        Instagram: document.getElementById('s-ig').value.trim()
-      };
-
-      const topRes = document.getElementById('f-res').value.trim() || vRes;
-      const topAspect = document.getElementById('f-aspect').value.trim() || [vAspect, vScaling].filter(Boolean).join(' ');
-
       const payload = {
         name: nameVal,
         slug: slugVal,
@@ -745,12 +784,18 @@
         status: document.getElementById('f-status').value,
         team: document.getElementById('f-team').value.trim(),
         steam_url: document.getElementById('f-steam').value.trim(),
-        socials: socials,
+        twitch_url: document.getElementById('f-twitch').value.trim(),
+        kick_url: document.getElementById('f-kick').value.trim(),
+        youtube_url: document.getElementById('f-youtube').value.trim(),
+        faceit_url: document.getElementById('f-faceit').value.trim(),
+        twitter_url: document.getElementById('f-twitter').value.trim(),
+        instagram_url: document.getElementById('f-instagram').value.trim(),
         dpi: Number(document.getElementById('f-dpi').value) || 0,
         sens: Number(document.getElementById('f-sens').value) || 0,
         hz: Number(document.getElementById('f-hz').value) || 1000,
-        res: topRes,
-        aspect: topAspect,
+        res: resVal,
+        scaling_mode: scalingVal,
+        aspect: document.getElementById('f-aspect').value.trim() || (aspectRatioVal && scalingVal ? `${aspectRatioVal} ${scalingVal}` : aspectRatioVal),
         hud: document.getElementById('f-hud').value.trim(),
         ch: document.getElementById('f-ch').value.trim(),
         vm: document.getElementById('f-vm').value.trim(),
@@ -785,3 +830,38 @@
 
   function cp(btn, txt) {
     navigator.clipboard.writeText(txt);
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 1500);
+  }
+
+  function updateAuthUI() {
+    const bar = document.getElementById('admin-bar');
+    const authBtn = document.getElementById('auth-btn');
+    const emailEl = document.getElementById('admin-email');
+    if (sessionUser) {
+      bar.classList.add('active');
+      emailEl.textContent = sessionUser.email || '';
+      authBtn.textContent = 'Admin: ' + (sessionUser.email || 'Active');
+      authBtn.onclick = () => go('cs2');
+    } else {
+      bar.classList.remove('active');
+      emailEl.textContent = '';
+      authBtn.textContent = 'Admin Login';
+      authBtn.onclick = openAuth;
+    }
+  }
+
+  sb.auth.onAuthStateChange((_event, session) => {
+    sessionUser = session ? session.user : null;
+    updateAuthUI();
+  });
+
+  (async () => {
+    const { data } = await sb.auth.getSession();
+    sessionUser = data.session ? data.session.user : null;
+    updateAuthUI();
+    await loadPlayers();
+  })();
+</script>
+</body>
+</html>
